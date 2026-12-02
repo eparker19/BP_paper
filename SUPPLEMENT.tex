@@ -1,0 +1,648 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% AGUtmpl.tex: this template file is for articles formatted with LaTeX2e,
+% Modified December 2018
+%
+% This template includes commands and instructions
+% given in the order necessary to produce a final output that will
+% satisfy AGU requirements.
+%
+% FOR FIGURES, DO NOT USE \psfrag
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% IMPORTANT NOTE:
+%
+% SUPPORTING INFORMATION DOCUMENTATION IS NOT COPYEDITED BEFORE PUBLICATION.
+%
+%
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Step 1: Set the \documentclass
+%
+%
+% PLEASE USE THE DRAFT OPTION TO SUBMIT YOUR PAPERS.
+% The draft option produces double spaced output.
+%
+% Choose the journal abbreviation for the journal you are
+% submitting to:
+
+% jgrga JOURNAL OF GEOPHYSICAL RESEARCH (use for all of them)
+% gbc   GLOBAL BIOCHEMICAL CYCLES
+% grl   GEOPHYSICAL RESEARCH LETTERS
+% pal   PALEOCEANOGRAPHY
+% ras   RADIO SCIENCE
+% rog   REVIEWS OF GEOPHYSICS
+% tec   TECTONICS
+% wrr   WATER RESOURCES RESEARCH
+% gc    GEOCHEMISTRY, GEOPHYSICS, GEOSYSTEMS
+% sw    SPACE WEATHER
+% ms    JAMES
+% ef    EARTH'S FUTURE
+%
+%
+%
+% (If you are submitting to a journal other than jgrga,
+% substitute the initials of the journal for "jgrga" below.)
+
+
+\documentclass[draft,jgrga]{agutexSI2019}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%  SUPPORTING INFORMATION TEMPLATE
+%
+%% ------------------------------------------------------------------------ %%
+%
+%
+%Please use this template when formatting and submitting your Supporting Information.
+
+%This template serves as both a “table of contents” for the supporting information for your article and as a summary of files.
+%
+%
+%OVERVIEW
+%
+%Please note that all supporting information will be peer reviewed with your manuscript. It will not be copyedited if the paper is accepted.
+%In general, the purpose of the supporting information is to enable authors to provide and archive auxiliary information such as data tables, method information, figures, video, or computer software, in digital formats so that other scientists can use it.
+%The key criteria are that the data:
+% 1. supplement the main scientific conclusions of the paper but are not essential to the conclusions (with the exception of
+%    including %data so the experiment can be reproducible);
+% 2. are likely to be usable or used by other scientists working in the field;
+% 3. are described with sufficient precision that other scientists can understand them, and
+% 4. are not exe files.
+%
+%USING THIS TEMPLATE
+%
+%***All references should be included in the reference list of the main paper so that they can be indexed, linked, and counted as citations.  The reference section does not count toward length limits.
+%
+%All Supporting text and figures should be included in this document. Insert supporting information content into each appropriate section of the template. To add additional captions, simply copy and paste each sample as needed.
+
+%Tables may be included, but can also be uploaded separately, especially if they are larger than 1 page, or if necessary for retaining table formatting. Data sets, large tables, movie files, and audio files should be uploaded separately. Include their captions in this document and list the file name with the caption. You will be prompted to upload these files on the Upload Files tab during the submission process, using file type “Supporting Information (SI)”
+
+%IMPORTANT NOTE ON FIGURES AND TABLES
+% Placeholders for figures and tables appear after the \end{article} command, after references.
+% DO NOT USE \psfrag or \subfigure commands.
+%
+ \usepackage{graphicx}
+\usepackage[export]{adjustbox} % figures fill at least the text width (never shrink text), up to 6.9 in wide
+%
+%  Uncomment the following command to allow illustrations to print
+%   when using Draft:
+ \setkeys{Gin}{draft=false}
+%
+% You may need to use one of these options for graphicx depending on the driver program you are using. 
+%
+% [xdvi], [dvipdf], [dvipsone], [dviwindo], [emtex], [dviwin],
+% [pctexps],  [pctexwin],  [pctexhp],  [pctex32], [truetex], [tcidvi],
+% [oztex], [textures]
+%
+%
+%% ------------------------------------------------------------------------ %%
+%
+%  ENTER PREAMBLE
+%
+%% ------------------------------------------------------------------------ %%
+
+% Author names in capital letters:
+%\authorrunninghead{BALES ET AL.}
+
+% Shorter version of title entered in capital letters:
+%\titlerunninghead{SHORT TITLE}
+
+%Corresponding author mailing address and e-mail address:
+%\authoraddr{Corresponding author: A. B. Smith,
+%Department of Hydrology and Water Resources, University of
+%Arizona, Harshbarger Building 11, Tucson, AZ 85721, USA.
+%(a.b.smith@hwr.arizona.edu)}
+
+% Match the main-text class: "et al." on every citation (as in the Word file)
+\let\cite\shortcite
+\let\citeA\shortciteA
+
+\makeatletter
+% Fix for "LaTeX mark Error: Infinite shrinkage found in 'page'", which the
+% unmodified AGU SI template also gives on current TeX Live (Overleaf):
+% the class's \@makecol ends a page box with \vss; \vfil avoids the error.
+\def\@makecol{\setbox\@outputbox
+     \vbox{\boxmaxdepth \maxdepth
+\ifdim\ht\dbltopins<1pt\else\unvbox\dbltopins\fi
+     \unvbox\@cclv
+\ifdim\ht\dblbotins<1pt\else\unvbox\dblbotins\fi%
+\ifvoid\footins\else\vskip\skip\footins\footnoterule\unvbox\footins\fi\vfil}
+\global\savedblfigandtabnumber\dblfigandtabnumber
+   \xdef\@freelist{\@freelist\@midlist}\gdef\@midlist{}\@combinefloats
+   \setbox\@outputbox\vbox to\@colht{\boxmaxdepth\maxdepth
+   \@texttop\dimen128=\dp\@outputbox\unvbox\@outputbox
+   \vskip-\dimen128\@textbottom}%
+   \global\maxdepth\@maxdepth}
+\makeatother
+
+\begin{document}
+
+%% ------------------------------------------------------------------------ %%
+%
+%  TITLE
+%
+%% ------------------------------------------------------------------------ %%
+
+%\includegraphics{agu_pubart-white_reduced.eps}
+
+
+\title{Supporting Information for ``Rifting, Drifting, and Magmatic Shifting: Lithospheric Controls on Crustal Evolution from the Carolina Trough to the Blake Plateau''}
+%
+% e.g., \title{Supporting Information for "Terrestrial ring current:
+% Origin, formation, and decay $\alpha\beta\Gamma\Delta$"}
+%
+%DOI: 10.1002/%insert paper number here%
+
+%% ------------------------------------------------------------------------ %%
+%
+%  AUTHORS AND AFFILIATIONS
+%
+%% ------------------------------------------------------------------------ %%
+
+
+% List authors by first name or initial followed by last name and
+% separated by commas. Use \affil{} to number affiliations, and
+% \thanks{} for author notes.
+% Additional author notes should be indicated with \thanks{} (for
+% example, for current addresses).
+
+% Example: \authors{A. B. Author\affil{1}\thanks{Current address, Antartica}, B. C. Author\affil{2,3}, and D. E.
+% Author\affil{3,4}\thanks{Also funded by Monsanto.}}
+
+\authors{Ema Parker\affil{1}, Harm J. A. Van Avendonk\affil{1}, Nathan Bangs\affil{1}, Collin Brandl\affil{2}, and Anne B\'{e}cel\affil{2}}
+
+
+% \affiliation{1}{First Affiliation}
+% \affiliation{2}{Second Affiliation}
+% \affiliation{3}{Third Affiliation}
+% \affiliation{4}{Fourth Affiliation}
+
+\affiliation{1}{The University of Texas at Austin, Institute for Geophysics}
+\affiliation{2}{Lamont-Doherty Earth Observatory}
+%(repeat as many times as is necessary)
+
+
+
+
+
+%% ------------------------------------------------------------------------ %%
+%
+%  BEGIN ARTICLE
+%
+%% ------------------------------------------------------------------------ %%
+
+% The body of the article must start with a \begin{article} command
+%
+% \end{article} must follow the references section, before the figures
+%  and tables.
+
+\begin{article}
+
+%% ------------------------------------------------------------------------ %%
+%
+%  TEXT
+%
+%% ------------------------------------------------------------------------ %%
+
+
+
+\noindent\textbf{Contents of this file}
+%%%Remove or add items as needed%%%
+\begin{enumerate}
+\item Text S1 to S3
+\item Figures S1 to S10
+%\item Tables S1 to Sx
+%if Tables are larger than 1 page, upload as separate excel file
+\end{enumerate}
+% Not used (no separately uploaded SI files); kept as a comment.
+%\noindent\textbf{Additional Supporting Information (Files uploaded separately)}
+%\begin{enumerate}
+%\item Captions for Datasets S1 to Sx
+%\item Captions for large Tables S1 to Sx (if larger than 1 page, upload as separate excel file)
+%\item Captions for Movies S1 to Sx
+%\item Captions for Audio S1 to Sx
+%\end{enumerate}
+
+\noindent\textbf{Introduction}
+%Type or paste your text here. The introduction gives a brief overview of the supporting information. You should include information %about as many of the following as possible (when appropriate):
+% 1. a general overview of the kind of data files;
+% 2. information about when and how the data were collected or created;
+% 3. a general description of processing steps used;
+% 4. any known imperfections or anomalies in the data.
+
+%\clearpage
+
+This supporting information describes the velocity correction used in the H--Vp comparison and how its results compare with those of \citeA{Shuck2019-tw} (Text S1), the modifications to the roughness method of \citeA{Lallemand2018-ms} (Text S2), and the modern spreading-center reference for roughness (Text S3). Figures S1--S6 document the FLAME seismic processing, the uninterpreted data and models, and the model resolution and trade-off tests; Figures S7--S10 support the roughness analysis.
+
+%Delete all unused file types below. Copy/paste for multiples of each file type as needed.
+\noindent\textbf{Text S1. Velocity correction and model comparison for the H--Vp analysis}
+%Type or paste text here. This should be additional explanatory text, such as: extended descriptions of results, full details of models, extended lists of acknowledgements etc.  It should not be additional discussion, analysis, interpretation or critique. It should not be an additional scientific experiment or paper.
+%
+We compare crustal thickness (H) and lower-crustal Vp with the standard H--Vp relationships of a mantle-melting model \cite[equations 1 and 6--10]{Korenaga2002-gq}, using \(dF/dP\) = 0.12 GPa\textsuperscript{$-$1}. Observed lower-crustal Vp values from the ENAM and FLAME models (Figure 4) are corrected to the model reference state of 600 MPa and 400 \textdegree{}C using \(\partial V_{p}/\partial P\) = 0.2 $\times$ 10\textsuperscript{$-$3} km s\textsuperscript{$-$1} MPa\textsuperscript{$-$1} and \(\partial V_{p}/\partial T\) = $-$0.4 $\times$ 10\textsuperscript{$-$3} km s\textsuperscript{$-$1} \textdegree{}C\textsuperscript{$-$1}. Pressure is estimated from a hydrostatic gradient of 10 MPa/km through the water column and the model's 30 km/GPa depth--pressure conversion below the seafloor; temperature is estimated from a 20 \textdegree{}C/km geotherm below the seafloor. Because the same correction is applied to all profiles, the comparison emphasizes relative differences in H--Vp space rather than absolute mantle parameters (Figure 7).
+
+With b\textsubscript{1} = +0.55, as listed in equation 1 of \citeA{Korenaga2002-gq}, the model does not reproduce the standard H--Vp curves in Figure 12a of the same paper; with b\textsubscript{1} = $-$0.55, it does (V. Sallar\`{e}s, personal communication, June 18, 2026). We therefore use b\textsubscript{1} = $-$0.55, with all other coefficients as published.
+
+A petrological melting model (pMELTS) applied to ENAM01 and ENAM02 gives Domain 2 mantle potential temperatures (Tp) of 1415--1425 \textdegree{}C and total lids of 15.2 and 19.9 km, of which 6.7 and 13.4 km is mantle lithosphere beneath the new crust, and requires no lid at the BSMA \cite{Shuck2019-tw}. The Korenaga et al. (2002) model in Figure 7 gives a higher Domain 2 Tp (approximately 1500 \textdegree{}C) and a thicker mantle lid beneath the new crust (b = 25--40 km). The models also differ in how a lid affects Vp. In pMELTS, a lid removes shallow, less mafic melts and raises Vp, whereas in the \citeA{Korenaga2002-gq} model its effect on Vp is small. These differences change absolute Tp and lid thickness but not the relative pattern. Both models require a lid beneath Domain 2 and little or no lid at or seaward of the BSMA.
+
+%Repeat for any additional Supporting Text
+\noindent\textbf{Text S2. Basement roughness method}
+
+Basement roughness follows the spectral definition of \citeA{Lallemand2018-ms}, in which the RMS roughness of a wavelength band \(\lambda_{1} - \lambda_{2}\) is the square root of the power spectral density (PSD) integrated over the spatial-frequency interval \(1/\lambda_{2} \leq f \leq 1/\lambda_{1}\):
+
+\[R_{\lambda_{1} - \lambda_{2}} = \left\lbrack \int_{1/\lambda_{2}}^{1/\lambda_{1}}P(f)\, df \right\rbrack^{1/2}\]
+
+where \(P(f)\) is the one-dimensional PSD and R is the RMS roughness amplitude in meters.
+
+The method was developed to characterize the roughness of oceanic seafloor approaching subduction zones; we use it to quantify abyssal-hill roughness, with three changes to the algorithm. First, we compute spectra along single profiles rather than across swaths. Second, we resample each profile to a uniform 1-km spacing and remove a best-fitting second-order polynomial, which suppresses regional slope and curvature. Third, we estimate the PSD with a multitaper method rather than a periodogram to further reduce spectral leakage (Figure S8).
+
+We also replace the original wavelength bands with bands resolved by both the MCS basement and the shipborne bathymetry: 5--15 km and 15--40 km. Worst-case Fresnel-zone diameters at the top of basement are 1.8--3.5 km (Figure S10), so wavelengths of 5 km and longer are resolved in Domains 2 and 3 on all four seismic profiles. Because the two bands do not overlap, their powers add, and the total 5--40 km roughness is \(R_{5 - 40} = \sqrt{R_{5 - 15}^{2} + R_{15 - 40}^{2}}\) (Figure S9).
+
+\noindent\textbf{Text S3. Modern spreading-center roughness reference}
+
+To compare Carolina Trough roughness with modern seafloor, we apply the method of Text S2 to shipborne bathymetric profiles across eight active spreading centers \cite{Ryan2009-eh}. Each profile is split at the ridge axis, the axial valley is removed, and each flank is processed as a separate profile. A power-law fit of 5--15 km roughness against half-spreading rate \cite{Seton2020-lw} gives RMS roughness = 520 $\times$ (half-spreading rate)\textsuperscript{$-$0.63} (R\textsuperscript{2} = 0.95; Figure S7), similar to published roughness--spreading-rate relationships \cite{Ehlers2009-yk,Malinverno1991-lt}. Because the bathymetry and the seismic basement are processed identically, their roughness can be compared directly (Figure 8).
+
+%%Enter Data Set, Movie, and Audio captions here
+%%EXAMPLE CAPTIONS
+
+%\noindent\textbf{Data Set S1.} %Type or paste caption here.
+%upload your dataset(s) to AGU's journal submission site and select "Supporting Information (SI)" as the file type. Following naming %convention: ds01.
+
+%Repeat for any additional Supporting data sets
+
+%\noindent\textbf{Movie S1.} %Type or paste caption here.
+%upload your movie(s) to AGU's journal submission site and select, "Supporting Information %(SI)" as the file type. Following naming convention: ms01.
+
+%Repeat any additional Supporting movies
+
+%\noindent\textbf{Audio S1.} %Type or paste caption here.
+%upload your audio file(s) to AGU's journal submission site and select "Supporting Information %(SI)" as the file type. Following naming convention: auds01.
+
+
+%Repeat for any additional Supporting audio files
+
+%%% End of body of article:
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Optional Notation section goes here
+%
+% Notation -- End each entry with a period.
+% \begin{notation}
+% Term & definition.\\
+% Second term & second definition.\\
+% \end{notation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%% ------------------------------------------------------------------------ %%
+%%  REFERENCE LIST AND TEXT CITATIONS
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 
+%
+% \bibliography{<name of your .bib file>} do not specify file extension
+%
+% no need to specify bibliographystyle
+%
+% Note that ALL references in this supporting information file must also be referenced in the primary manuscript
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% if you get an error about newblock being undefined, uncomment this line:
+%\newcommand{\newblock}{}
+
+% \bibliography{ uncomment this line and enter the name of your bibtex file here } 
+\bibliography{allReferences}
+
+
+
+
+%Reference citation instructions and examples:
+%
+% Please use ONLY \cite and \citeA for reference citations.
+% \cite for parenthetical references
+% ...as shown in recent studies (Simpson et al., 2019)
+% \citeA for in-text citations
+% ...Simpson et al (2019) have shown...
+% DO NOT use other cite commands (e.g., \citet, \citep, \citeyear, \nocite, \citealp, etc.).
+%
+%
+%...as shown by \citeA{jskilby}.
+%...as shown by \citeA{lewin76}, \citeA{carson86}, \citeA{bartoldy02}, and \citeA{rinaldi03}.
+%...has been shown \cite<e.g.,>{jskilbye}.
+%...has been shown \cite{lewin76,carson86,bartoldy02,rinaldi03}.
+%...has been shown \cite{lewin76,carson86,bartoldy02,rinaldi03}.
+%
+% apacite uses < > for prenotes, not [ ]
+% DO NOT use other cite commands (e.g., \citet, \citep, \citeyear, \nocite, \citealp, etc.).
+%
+
+%% ------------------------------------------------------------------------ %%
+%
+%  END ARTICLE
+%
+%% ------------------------------------------------------------------------ %%
+\end{article}
+\clearpage
+
+% Copy/paste for multiples of each file type as needed.
+
+% enter figures and tables below here: %%%%%%%
+
+\begin{figure}
+\noindent\includegraphics[min width=\linewidth,max width=6.9in,max totalheight=7.46in,center]{figures/figure-S01.pdf}
+\caption{Processing sequence for the FLAME MCS data, from trace editing through prestack depth migration, following the ENAM workflow \cite{Becel2020-wa}. SRME, surface-related multiple elimination.}
+\label{figS1}
+\end{figure}
+\clearpage
+
+\begin{figure}
+\noindent\includegraphics[min width=\linewidth,max width=6.9in,max totalheight=7.08in,center]{figures/figure-S02.pdf}
+\caption{Uninterpreted prestack depth-migrated multichannel seismic (MCS) profiles FLAME01 (top) and FLAME03 (middle) across the Carolina Trough and FLAME09 (bottom) across the Blake Plateau, shown without basement picks or domain boundaries. Upper axes give common-midpoint (CMP) numbers. Vertical exaggeration approximately 10:1.}
+\label{figS2}
+\end{figure}
+\clearpage
+
+\begin{figure}
+\noindent\includegraphics[min width=\linewidth,max width=6.9in,max totalheight=6.69in,center]{figures/figure-S03.pdf}
+\caption{Uninterpreted Vp models for FLAME01 (top) and FLAME09 (bottom), shown with the full velocity scale. Black triangles mark the 2023 ocean-bottom seismometer (OBS) stations. Grey triangles on FLAME01 mark legacy BA6 OBS stations \cite{Holbrook1994b-add} included in the inversion. Grey horizon lines mark the top of acoustic basement and the Moho. Vertical exaggeration approximately 4:1.}
+\label{figS3}
+\end{figure}
+\clearpage
+
+\begin{figure}
+\noindent\includegraphics[min width=\linewidth,max width=6.9in,max totalheight=7.08in,center]{figures/figure-S04.pdf}
+\caption{Resolution of elliptical test structures 16 km wide and 6 km high on FLAME01 (a) and FLAME09 (b); values \textgreater{} 0.5 are considered adequately resolved \cite{Van_Avendonk2004-od}. White ellipses show resolution along the top of basement and the Moho, and the black contour marks Vp = 7.0 km/s.}
+\label{figS4}
+\end{figure}
+\clearpage
+
+\begin{figure}
+\noindent\includegraphics[min width=\linewidth,max width=6.9in,max totalheight=6.69in,center]{figures/figure-S05.pdf}
+\caption{Lower-crustal velocity--Moho depth trade-off tests every 50 km along FLAME01 (locations a--h, top). Each panel shows normalized misfit for perturbations from the preferred model (0, 0). Stars mark the preferred model and, where different, the minimum-misfit model, each labeled with its normalized misfit. White contours mark a 10\% increase in normalized misfit above its minimum. Panel e is shown in Figure 6b.}
+\label{figS5}
+\end{figure}
+\clearpage
+
+\begin{figure}
+\noindent\includegraphics[min width=\linewidth,max width=6.9in,max totalheight=6.69in,center]{figures/figure-S06.pdf}
+\caption{Same as Figure S5 for FLAME09 (locations a--e). Panel c is shown in Figure 6d. At 50 and 100 km (a, b), near the landward end of the profile, misfit decreases toward a deeper Moho and faster lower crust. At 50 km (a), the low-misfit region is not closed within the tested range. The data there do not constrain a unique model, so we keep the preferred model because it is more geologically reasonable.}
+\label{figS6}
+\end{figure}
+\clearpage
+
+\begin{figure}
+\noindent\includegraphics[min width=\linewidth,max width=6.9in,max totalheight=6.30in,center]{figures/figure-S07.pdf}
+\caption{Modern reference relationship between basement roughness and spreading rate. RMS roughness in the 5--15 km band was measured with the method of Text S2 on shipborne bathymetry \cite{Ryan2009-eh} across eight active spreading centers (colored tracks). It is plotted against half-spreading rates from \citeA{Seton2020-lw}. Points show the mean and bars $\pm$1 standard deviation for each ridge. The black curve, RMS roughness = 520 $\cdot$ (half-spreading rate)\textsuperscript{$-$0.63} (R$^{2}$ = 0.95), is the reference used in Figure 8.}
+\label{figS7}
+\end{figure}
+\clearpage
+
+\begin{figure}
+\noindent\includegraphics[min width=\linewidth,max width=6.9in,max totalheight=7.08in,center]{figures/figure-S08.pdf}
+\caption{Power spectral density of detrended acoustic-basement relief for the four Carolina Trough MCS profiles (Text S2). Solid curves are Domain 2 and dotted curves Domain 3; colors identify profiles. Shading and brackets mark the short (5--15 km), intermediate (15--40 km), and total (5--40 km) bands.}
+\label{figS8}
+\end{figure}
+\clearpage
+
+\begin{figure}
+\noindent\includegraphics[min width=\linewidth,max width=6.9in,max totalheight=7.46in,center]{figures/figure-S09.pdf}
+\caption{RMS basement roughness of Domains 2 and 3 on each Carolina Trough profile in the (a) short (5--15 km), (b) intermediate (15--40 km), and (c) total (5--40 km) bands. Short-band values are those plotted in Figure 8.}
+\label{figS9}
+\end{figure}
+\clearpage
+
+\begin{figure}
+\noindent\includegraphics[min width=\linewidth,max width=6.9in,max totalheight=4.76in,center]{figures/figure-S010.pdf}
+\caption{Lateral resolution of the MCS data at the top of acoustic basement. (top) Normalized frequency spectra of the basement reflection at approximately 220 km. Peak frequency was estimated from the amplitude spectrum of a window centered on the basement reflection. The legend gives the peak frequency, average velocity, and Fresnel-zone diameter (R) for each profile; all diameters are smaller than the 5-km shortest wavelength used in the roughness analysis. (bottom) Fresnel-zone diameter calculated every 2 km along the basement horizon of each Carolina Trough profile, using a two-layer velocity model (water, 1.5 km/s; sediment, 5.0 km/s); point size and color scale with diameter. Grey dashed lines mark the example location at approximately 220 km, beneath thick sediment. Red bars and labels give the sediment thickness there.}
+\label{figS10}
+\end{figure}
+\clearpage
+%
+%
+%
+%
+% EXAMPLE FIGURES
+% ---------------
+% If you get an error about an unknown bounding box, try specifying the width and height of the figure with the natwidth and natheight options.
+% \begin{figure}
+%\setfigurenum{S1} %%You can change number for each figure if you want, not required. "S" prepended automatically.
+% \noindent\includegraphics[natwidth=800px,natheight=600px]{samplefigure.eps}
+%\caption{caption}
+%\label{epsfiguresample}
+%\end{figure}
+%
+%
+% Giving latex a width will help it to scale the figure properly. A simple trick is to use \textwidth. Try this if large figures run off the side of the page.
+% \begin{figure}
+% \noindent\includegraphics[width=\textwidth]{anothersample.png}
+%\caption{caption}
+%\label{pngfiguresample}
+%\end{figure}
+%
+%
+%\begin{figure}
+%\noindent\includegraphics[width=\textwidth]{athirdsample.pdf}
+%\caption{A pdf test figure}
+%\label{pdffiguresample}
+%\end{figure}
+%
+% PDFLatex does not seem to be able to process EPS figures. You may want to try the epstopdf package.
+%
+%
+% ---------------
+% EXAMPLE TABLE
+%
+%\begin{table}
+%\settablenum{S1} %%Change number for each table
+%\caption{Time of the Transition Between Phase 1 and Phase 2\tablenotemark{a}}
+%\centering
+%\begin{tabular}{l c}
+%\hline
+% Run  & Time (min)  \\
+%\hline
+%  $l1$  & 260   \\
+%  $l2$  & 300   \\
+%  $l3$  & 340   \\
+%  $h1$  & 270   \\
+%  $h2$  & 250   \\
+%  $h3$  & 380   \\
+%  $r1$  & 370   \\
+%  $r2$  & 390   \\
+%\hline
+%\end{tabular}
+%\tablenotetext{a}{Footnote text here.}
+%\end{table}
+% ---------------
+%
+% EXAMPLE LARGE TABLE (UPLOADED SEPARATELY)
+%\begin{table}
+%\settablenum{S1} %%Change number for each table
+%\caption{Time of the Transition Between Phase 1 and Phase 2\tablenotemark{a}}
+%\end{table}
+
+
+\end{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+More Information and Advice:
+
+%% ------------------------------------------------------------------------ %%
+%
+%  SECTION HEADS
+%
+%% ------------------------------------------------------------------------ %%
+
+% Capitalize the first letter of each word (except for
+% prepositions, conjunctions, and articles that are
+% three or fewer letters).
+
+% AGU follows standard outline style; therefore, there cannot be a section 1 without
+% a section 2, or a section 2.3.1 without a section 2.3.2.
+% Please make sure your section numbers are balanced.
+% ---------------
+% Level 1 head
+%
+% Use the \section{} command to identify level 1 heads;
+% type the appropriate head wording between the curly
+% brackets, as shown below.
+%
+%An example:
+%\section{Level 1 Head: Introduction}
+%
+% ---------------
+% Level 2 head
+%
+% Use the \subsection{} command to identify level 2 heads.
+%An example:
+%\subsection{Level 2 Head}
+%
+% ---------------
+% Level 3 head
+%
+% Use the \subsubsection{} command to identify level 3 heads
+%An example:
+%\subsubsection{Level 3 Head}
+%
+%---------------
+% Level 4 head
+%
+% Use the \subsubsubsection{} command to identify level 3 heads
+% An example:
+%\subsubsubsection{Level 4 Head} An example.
+%
+%% ------------------------------------------------------------------------ %%
+%
+%  IN-TEXT LISTS
+%
+%% ------------------------------------------------------------------------ %%
+%
+% Do not use bulleted lists; enumerated lists are okay.
+% \begin{enumerate}
+% \item
+% \item
+% \item
+% \end{enumerate}
+%
+%% ------------------------------------------------------------------------ %%
+%
+%  EQUATIONS
+%
+%% ------------------------------------------------------------------------ %%
+
+% Single-line equations are centered.
+% Equation arrays will appear left-aligned.
+
+Math coded inside display math mode \[ ...\]
+ will not be numbered, e.g.,:
+ \[ x^2=y^2 + z^2\]
+
+ Math coded inside \begin{equation} and \end{equation} will
+ be automatically numbered, e.g.,:
+ \begin{equation}
+ x^2=y^2 + z^2
+ \end{equation}
+
+% IF YOU HAVE MULTI-LINE EQUATIONS, PLEASE
+% BREAK THE EQUATIONS INTO TWO OR MORE LINES
+% OF SINGLE COLUMN WIDTH (20 pc, 8.3 cm)
+% using double backslashes (\\).
+
+% To create multiline equations, use the
+% \begin{eqnarray} and \end{eqnarray} environment
+% as demonstrated below.
+\begin{eqnarray}
+  x_{1} & = & (x - x_{0}) \cos \Theta \nonumber \\
+        && + (y - y_{0}) \sin \Theta  \nonumber \\
+  y_{1} & = & -(x - x_{0}) \sin \Theta \nonumber \\
+        && + (y - y_{0}) \cos \Theta.
+\end{eqnarray}
+
+%If you don't want an equation number, use the star form:
+%\begin{eqnarray*}...\end{eqnarray*}
+
+% Break each line at a sign of operation
+% (+, -, etc.) if possible, with the sign of operation
+% on the new line.
+
+% Indent second and subsequent lines to align with
+% the first character following the equal sign on the
+% first line.
+
+% Use an \hspace{} command to insert horizontal space
+% into your equation if necessary. Place an appropriate
+% unit of measure between the curly braces, e.g.
+% \hspace{1in}; you may have to experiment to achieve
+% the correct amount of space.
+
+
+%% ------------------------------------------------------------------------ %%
+%
+%  EQUATION NUMBERING: COUNTER
+%
+%% ------------------------------------------------------------------------ %%
+
+% You may change equation numbering by resetting
+% the equation counter or by explicitly numbering
+% an equation.
+
+% To explicitly number an equation, type \eqnum{}
+% (with the desired number between the brackets)
+% after the \begin{equation} or \begin{eqnarray}
+% command.  The \eqnum{} command will affect only
+% the equation it appears with; LaTeX will number
+% any equations appearing later in the manuscript
+% according to the equation counter.
+%
+
+% If you have a multiline equation that needs only
+% one equation number, use a \nonumber command in
+% front of the double backslashes (\\) as shown in
+% the multiline equation above.
+
+%% ------------------------------------------------------------------------ %%
+%
+%  SIDEWAYS FIGURE AND TABLE EXAMPLES
+%
+%% ------------------------------------------------------------------------ %%
+%
+% For tables and figures, add \usepackage{rotating} to the paper and add the rotating.sty file to the folder.
+% AGU prefers the use of {sidewaystable} over {landscapetable} as it causes fewer problems.
+%
+% \begin{sidewaysfigure}
+% \includegraphics[width=20pc]{samplefigure.eps}
+% \caption{caption here}
+% \label{label_here}
+% \end{sidewaysfigure}
+%
+%
+%
+% \begin{sidewaystable}
+% \caption{}
+% \begin{tabular}
+% Table layout here.
+% \end{tabular}
+% \end{sidewaystable}
+%
+%

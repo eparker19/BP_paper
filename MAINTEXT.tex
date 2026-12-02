@@ -1,0 +1,829 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% AGUJournalTemplate.tex: this template file is for articles formatted with LaTeX
+%
+% This file includes commands and instructions
+% given in the order necessary to produce a final output that will
+% satisfy AGU requirements, including customized APA reference formatting.
+%
+% You may copy this file and give it your
+% article name, and enter your text.
+%
+% guidelines and troubleshooting are here: 
+
+
+%% To submit your paper:
+\documentclass[draft]{agujournal2019}
+\usepackage{url} %this package should fix any errors with URLs in refs.
+\usepackage{lineno}
+\usepackage[inline]{trackchanges} %for better track changes. finalnew option will compile document with changes incorporated.
+\usepackage{soul}
+\usepackage{colortbl} % added: grey cells in Table 1
+\usepackage[export]{adjustbox} % figures fill at least the text width (never shrink text), up to 6.9 in wide
+\linenumbers
+%%%%%%%
+% As of 2018 we recommend use of the TrackChanges package to mark revisions.
+% The trackchanges package adds five new LaTeX commands:
+%
+%  \note[editor]{The note}
+%  \annote[editor]{Text to annotate}{The note}
+%  \add[editor]{Text to add}
+%  \remove[editor]{Text to remove}
+%  \change[editor]{Text to remove}{Text to add}
+%
+% complete documentation is here: http://trackchanges.sourceforge.net/
+%%%%%%%
+
+\draftfalse
+
+%% Enter journal name below.
+%% Choose from this list of Journals:
+%
+% JGR: Atmospheres
+% JGR: Biogeosciences
+% JGR: Earth Surface
+% JGR: Oceans
+% JGR: Planets
+% JGR: Solid Earth
+% JGR: Space Physics
+% Global Biogeochemical Cycles
+% Geophysical Research Letters
+% Paleoceanography and Paleoclimatology
+% Radio Science
+% Reviews of Geophysics
+% Tectonics
+% Space Weather
+% Water Resources Research
+% Geochemistry, Geophysics, Geosystems
+% Journal of Advances in Modeling Earth Systems (JAMES)
+% Earth's Future
+% Earth and Space Science
+% Geohealth
+%
+% ie, \journalname{Water Resources Research}
+
+\journalname{JGR: Solid Earth}
+
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  TITLE
+%
+% (A title should be specific, informative, and brief. Use
+% abbreviations only if they are defined in the abstract. Titles that
+% start with general keywords then specific terms are optimized in
+% searches)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Example: \title{This is a test title}
+
+\title{Rifting, Drifting, and Magmatic Shifting: Lithospheric Controls on Crustal Evolution from the Carolina Trough to the Blake Plateau}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%  AUTHORS AND AFFILIATIONS
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Authors are individuals who have significantly contributed to the
+% research and preparation of the article. Group authors are allowed, if
+% each author in the group is separately identified in an appendix.)
+
+% List authors by first name or initial followed by last name and
+% separated by commas. Use \affil{} to number affiliations, and
+% \thanks{} for author notes.
+% Additional author notes should be indicated with \thanks{} (for
+% example, for current addresses).
+
+% Example: \authors{A. B. Author\affil{1}\thanks{Current address, Antartica}, B. C. Author\affil{2,3}, and D. E.
+% Author\affil{3,4}\thanks{Also funded by Monsanto.}}
+
+\authors{Ema Parker\affil{1}, Harm J. A. Van Avendonk\affil{1}, Nathan Bangs\affil{1}, Collin Brandl\affil{2}, Anne B\'{e}cel\affil{2}}
+
+
+% \affiliation{1}{First Affiliation}
+% \affiliation{2}{Second Affiliation}
+% \affiliation{3}{Third Affiliation}
+% \affiliation{4}{Fourth Affiliation}
+
+\affiliation{1}{The University of Texas at Austin, Institute for Geophysics}
+\affiliation{2}{Lamont-Doherty Earth Observatory}
+%(repeat as many times as is necessary)
+
+
+% Corresponding author mailing address and e-mail address:
+
+% (include name and email addresses of the corresponding author.  More
+% than one corresponding author is allowed in this LaTeX file and for
+% publication; but only one corresponding author is allowed in our
+% editorial system.)
+
+% Example: \correspondingauthor{First and Last Name}{email@address.edu}
+
+\correspondingauthor{Ema Parker}{emaparker@utexas.edu}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% KEY POINTS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  List up to three key points (at least one is required)
+%  Key Points summarize the main points and conclusions of the article
+%  Each must be 140 characters or fewer with no special characters or punctuation and must be complete sentences
+
+% Example:
+% \begin{keypoints}
+% \item	List up to three key points (at least one is required)
+% \item	Key Points summarize the main points and conclusions of the article
+% \item	Each must be 140 characters or fewer with no special characters or punctuation and must be complete sentences
+% \end{keypoints}
+
+\begin{keypoints}
+\item Blake Plateau crust is three times as thick as Carolina Trough crust of similar age, with similar lower-crustal velocities.
+\item Southern Carolina Trough crust has thicker breakup intrusions and modestly smoother basement than northern crust but is not Plateau-like.
+\item Melting model comparisons favor a thinner or absent lithospheric lid beneath the Blake Plateau relative to the Carolina Trough.
+\end{keypoints}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%  ABSTRACT and PLAIN LANGUAGE SUMMARY
+%
+% A good Abstract will begin with a short description of the problem
+% being addressed, briefly describe the new data or analyses, then
+% briefly states the main conclusion(s) and how they are supported and
+% uncertainties.
+
+% The Plain Language Summary should be written for a broad audience,
+% including journalists and the science-interested public, that will not have 
+% a background in your field.
+%
+% A Plain Language Summary is required in GRL, JGR: Planets, JGR: Biogeosciences,
+% JGR: Oceans, G-Cubed, Reviews of Geophysics, and JAMES.
+% see http://sharingscience.agu.org/creating-plain-language-summary/)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% \begin{abstract} starts the second page
+
+\begin{abstract}
+Crustal patterns along volcanic rifted margins may record what drives and confines unusually voluminous magmatism, both of which remain debated. Along the southeastern U.S. margin, the exceptionally magmatic Blake Plateau lies south of the Carolina Trough. Beneath the northern Trough, depth-dependent stretching likely left a residual lithospheric mantle lid that limited melting. Using new and published seismic reflection and wide-angle refraction data, we make two comparisons to test whether lid thinning contributed to the Plateau's exceptional magmatism. First, we compare Plateau and Carolina crust of similar age. Plateau crust is three times as thick as Carolina crust (22 versus 7--9 km), yet their lower-crustal velocities are similar. This contrast favors a thinner or absent lid beneath the Plateau, because hotter mantle increases both thickness and velocity, whereas a thinner lid thickens crust with little velocity change. Second, we trace Carolina crust southward to test whether the lid ended gradually or abruptly at the Plateau boundary. Southward, high-velocity lower crust, interpreted as mafic intrusions, thickens from 2.3--3.3 km to 11.4 km, and basement formed during ultraslow extension is smoother, suggesting that magma accommodated more of the extension. Yet every Carolina profile records the same progression from breakup, through ultraslow extension above the lid, to seafloor spreading, including one within 50 km of the boundary. Lid thinning likely contributed to the Plateau's exceptional magmatism, and the sharp boundary suggests this thinning was confined to the Plateau. Comparing crust within and between segments can map where the lithosphere limits magmatism.
+\end{abstract}
+
+\section*{Plain Language Summary}
+%Enter your Plain Language Summary here or delete this section.
+%Here are instructions on writing a Plain Language Summary: 
+%https://www.agu.org/Share-and-Advocate/Share/Community/Plain-language-summary
+The crust, formed and modified by continental breakup, records how a tectonic plate deformed and how the mantle beneath it melted. Along many rifted margins, magma production varies sharply between neighboring segments for reasons still debated. The Blake Plateau and Carolina Trough are neighboring segments of a volcanic rifted margin that formed when North America rifted from Africa, forming the central Atlantic. A relative comparison of crustal thickness and seismic velocity between the Trough and Plateau, using a mantle melting model, favors a thinner or absent continental mantle lid beneath the Plateau, which could produce thicker crust with little change in composition. In that comparison, Trough crust indicates that a cold, stiff mantle lid remained beneath the Trough for a prolonged period and limited melting. Parts of the southern Trough show signs of increased magmatism near its border with the Blake Plateau, but its crust does not progressively become more Blake-like. Even near the boundary, the Trough records the same crustal stages as farther north, including prolonged stretching above the mantle lid. Even if other processes contributed to the exceptional magmatism in the Blake Plateau, differences in plate thinning can explain both the Plateau's extra magma and the sharp boundary.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%  BODY TEXT
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%% Suggested section heads:
+% \section{Introduction}
+%
+% The main text should start with an introduction. Except for short
+% manuscripts (such as comments and replies), the text should be divided
+% into sections, each with its own heading.
+
+% Headings should be sentence fragments and do not begin with a
+% lowercase letter or number. Examples of good headings are:
+
+% \section{Materials and Methods}
+% Here is text on Materials and Methods.
+%
+% \subsection{A descriptive heading about methods}
+% More about Methods.
+%
+% \section{Data} (Or section title might be a descriptive heading about data)
+%
+% \section{Results} (Or section title might be a descriptive heading about the
+% results)
+%
+% \section{Conclusions}
+
+
+%Text here ===>>>
+
+\section{Introduction}
+
+Volcanic rifted margins form when continental rifting and breakup are accompanied by voluminous magmatism \cite{White1989-ct}. This magmatism builds extrusive and intrusive igneous crust that often varies in seaward extent and thickness along the margin \cite{Biari2021-ad,Eldholm1994-px}. Some margins contain exceptionally magmatic segments where these igneous additions are unusually wide or thick. For example, offshore southern Brazil, extrusive volcanic sequences span up to 600 km across the margin compared with roughly 100 km in neighboring segments \cite{McDermott2018-mm}. Offshore East Greenland, intrusive mafic lower crust thickens from 0 to 15 km over 100 km along strike \cite{Voss2009-bk}. Such exceptional magmatism can extend across several rift segments \cite{Eldholm1994-px} or be concentrated within individual rift segments \cite{Koopmann2014-ee}. Contrasts between an exceptionally magmatic segment and its less magmatic neighbors may record what generates this magmatism and what localizes it, both of which remain debated \cite{Brune2023-al,Lu2021-ov}.
+
+The volume of melt produced during continental rifting depends in part on how the mantle lithosphere thins during extension. As the lithosphere stretches, hot asthenosphere rises and melts by decompression \cite{McKenzie1988-add}. However, the crust and mantle lithosphere can thin by different amounts and rupture at different times. Such depth-dependent stretching can leave a residual lithospheric lid, a layer of cooler continental mantle lithosphere, beneath the rift even after the crust ruptures \cite{Huismans2011-yl,Lu2021-ov}. The lid limits how shallow the mantle can rise and melt, whereas thinning or removing it allows melting to continue to shallower depths and increases melt production \cite{Korenaga2002-gq,Lu2021-ov}. Higher mantle temperature, faster upwelling, and a more fertile mantle source can also increase melt production, resulting in thickened igneous crust \cite{Holbrook2001-aw,Korenaga2002-gq,White1989-ct}. Together, crustal thickness and lower-crustal seismic velocity can distinguish a thinner lid from hotter mantle. Hotter mantle increases both, whereas a thinner lid thickens the crust with little change in velocity \cite{Korenaga2002-gq}.
+
+Comparing bulk igneous crustal characteristics between two magmatic segments can reveal their relative differences in melting conditions \cite{Korenaga2002-gq}. A more detailed along-strike analysis of magmatic features in the crust provides an additional constraint, because lithospheric and sublithospheric mantle controls can operate over different length scales. Regional anomalies in mantle temperature or active upwelling alter melt supply gradually over hundreds of kilometers \cite{Holbrook2001-aw,White1989-ct}. In contrast, inherited variations in lithospheric thickness, composition, and rheology can localize extension over much shorter distances \cite{Brune2023-al} and divide margins into distinct rift segments \cite{Greene2020-yk,Heron2019-cx}. Inherited lithospheric structure, such as strength contrasts \cite{Gouiza2021-ov} or barriers to rift propagation \cite{Funck2004-eh,Koopmann2014-ee}, can produce abrupt along-strike changes in magmatism. A sharp magmatic contrast across a segment boundary may therefore be more consistent with lithospheric control than with a regional mantle anomaly. Lithospheric structure also controls how a segment thins and ruptures, including whether the crust or the mantle lithosphere ruptures first \cite{Gouiza2021-ov,Huismans2011-yl,Lu2021-ov}. Added magma can weaken the lithosphere and ease rifting \cite{Bialas2010-vj,Buck2006-xt}. A segment that keeps the same sequence of rifting stages, from breakup to seafloor spreading, along its length therefore points to a strong lithospheric control on its rift evolution, even where its crust records changes in magma supply. Where such a segment borders a much more magmatic neighbor across a sharp boundary, differences in lithospheric structure between the two segments become a likely explanation for their contrasting magmatism \cite{Gouiza2021-ov,Lu2021-ov}.
+
+Along the southeastern U.S. volcanic margin, the exceptionally magmatic Blake Plateau lies directly south of the less magmatic Carolina Trough (Figure 1). These neighboring basins show some of the greatest contrasts in morphology along eastern North America \cite{Dillon1988-ie}. The Plateau is much wider than the Trough \cite{Oh1995-pe}, and its igneous crust is much thicker \cite{Brandl2025-add}. In the northern Carolina Trough, seismic profiles from the 2014 Eastern North American Margin (ENAM) community seismic experiment image three crustal domains bounded by margin-parallel magnetic anomalies. From land to sea, these domains record crust modified by breakup magmatism, thin crust formed during ultraslow extension above a residual lithospheric lid \cite{Shuck2019-tw}, and seafloor-spreading crust formed after the lid ruptured \cite{Becel2020-wa}. The ENAM profiles provide a reference for crust formed above a residual lithospheric lid, but do not establish whether this sequence continues southward to the segment boundary. Nor is it known whether differences in lithospheric structure contributed to the much greater magmatism of the neighboring Plateau.
+
+\begin{figure}
+\noindent\includegraphics[min width=\linewidth,max width=6.9in,max totalheight=6.55in,center]{figures/figure-01.pdf}
+\caption{Regional setting and seismic profiles along the southeastern U.S. margin. The green box on the inset globe marks the study area. Basemap is bathymetry of the survey area \cite{Ryan2009-eh}. Yellow and orange polygons outline the East Coast Magnetic Anomaly (ECMA) and Blake Spur Magnetic Anomaly (BSMA) \cite{Greene2017-yr}, with brighter shades marking higher amplitudes and dotted outlines mark very low amplitude parts of the ECMA and BSMA to the south. Dashed tan lines mark the Blake Spur Fracture Zone (BSFZ) and Kane Fracture Zone (KFZ) \cite{Greene2017-yr}. Stippled and cross-patterned areas show the accreted island-arc terranes and the Gondwanan continental fragment, mapped onshore by \citeA{Lund2015-ie} and projected offshore. Dark grey polygon outlines the bathymetric Blake Plateau. The purple arrow spans the Carolina Trough. White lines are multichannel seismic (MCS) profiles, and triangles mark ocean-bottom seismometers (OBS). Grey triangles on FLAME01 mark legacy BA6 stations \cite{Holbrook1994b-add}. FLAME03 has MCS data only.}
+\label{fig1}
+\end{figure}
+
+Here, we use new multichannel seismic reflection and wide-angle refraction data from the 2023 Florida Atlantic Margin Evolution (FLAME) experiment to extend seismic observations southward from the ENAM transects across the southern Carolina Trough and onto the Blake Plateau. We first compare igneous crustal thickness and lower-crustal velocity in crust of similar age between the two segments to assess their relative melting conditions. We then examine along-strike changes in the crust of the Carolina Trough as it approaches the Blake Plateau. Using magnetic anomalies tied to the kinematic interpretation of the Trough, we trace three margin-parallel crustal domains southward toward the segment boundary. The crust in each domain formed at the same stage of rifting, so comparing crustal thickness, lower-crustal velocity, basement roughness, and high-velocity lower crust domain by domain separates changes along strike from changes over time. We test whether these along-strike changes alter the Trough's sequence of rifting stages or weaken the evidence for a residual lid toward the segment boundary. Together, these comparisons allow us to evaluate whether differences in mantle lithospheric thinning contributed to the exceptional magmatism of the Blake Plateau.
+
+\section{Geological Setting}
+
+\subsection{Inherited structure and two phases of magmatism}
+
+The eastern United States has a volcanic rifted margin (Figure 1) that formed during the opening of the Central Atlantic Ocean \cite{Holbrook1993-xa,Klitgord1986-wx}. This opening was a multistage process that rifted an amalgamation of terranes and inherited structures. Episodes of extension \cite{Withjack1998-re} and magmatism \cite{Van-Avendonk2026-aa} occurred both landward and seaward of the present-day coastline. The continental lithosphere of eastern North America was assembled during Paleozoic Appalachian orogenesis, which accreted Neoproterozoic to early Paleozoic terranes to Laurentia, ultimately forming the supercontinent Pangea \cite{Hatcher2010-zb}. The final collision sutured a Gondwanan continental fragment to the southern edge of previously accreted island-arc terranes in the southeasternmost part of this margin \cite<Figure 1;>{Boote2016-iw,Lund2015-ie}. Extension began in the Late Triassic, forming rift basins along what is now eastern North America \cite{Withjack1998-re}. These basins localized preferentially along terrane boundaries \cite{Lundin2023-dx} with many bounded by reactivated Paleozoic thrust faults \cite{Withjack1998-re}. The Central Atlantic Magmatic Province (CAMP) was emplaced at approximately 201 Ma, near the end of this Late Triassic rifting but before continental breakup began \cite{Marzen2020-xm}. In the southeastern United States, CAMP added little mafic igneous material to the crust \cite{Marzen2019-hm,Van-Avendonk2026-aa} with its intrusions concentrated beneath the Triassic rift basins \cite{Marzen2020-xm}.
+
+A second phase of extension and magmatism, associated with crustal breakup, occurred approximately 6 to 16 Myr after CAMP. Its timing is uncertain, with estimates ranging from approximately 195 Ma \cite{Shuck2019-tw} to 185 Ma \cite{Benson2003-rh,Van-Avendonk2026-aa}. Crustal breakup and breakup magmatism were focused near the present-day shelf edge \cite{Greene2017-yr,Van-Avendonk2026-aa}. Here, magmatism produced extrusive basalt flows \cite{Austin1990-bf,Oh1995-pe} and voluminous mafic intrusions in the lower crust \cite{Holbrook1994a-add,Holbrook1994b-add}. These features varied along the margin, defining magmatic segments approximately 600--1,000 km long that may reflect inherited crustal thickness and rheology \cite{Greene2020-yk}. Along northern segments of the Central Atlantic margin, rift architecture, including basin width and the seaward extent of breakup volcanism, correlates with crustal terranes of different composition, a pattern attributed to inherited rheology \cite{Lang2020-cj}. In the southeastern part of the margin, the Blake Spur Fracture Zone (BSFZ) marks the boundary between the two segments that are the focus of this study, the Carolina Trough and the Blake Plateau \cite{Oh1995-pe}. This boundary lies near the offshore projection (Figure 1) of the suture between the island-arc terranes and the Gondwanan fragment \cite{Lund2015-ie}. The two segments are both volcanic, but among the most contrasting basins along eastern North America in their morphology \cite{Dillon1988-ie}.
+
+\subsection{Carolina Trough crustal domains}
+
+Previous studies interpret strong lithospheric control on the crust formed across the northern Carolina Trough as the margin transitioned from continental rifting to seafloor spreading \cite{Becel2020-wa,Shuck2019-tw}. This seaward progression includes three crustal domains with distinct structures \cite{Becel2020-wa,Shuck2019-tw}. The domain boundaries are tied to two margin-parallel magnetic anomalies, the landward East Coast Magnetic Anomaly (ECMA) and the seaward Blake Spur Magnetic Anomaly (BSMA; Figures 1, 2). Each domain records a different stage of rifting:
+
+\begin{figure}
+\noindent\includegraphics[min width=\linewidth,max width=6.9in,max totalheight=8.00in,center]{figures/figure-02.pdf}
+\caption{Carolina Trough crustal domains and the Blake Plateau. (top) Magnetic anomaly map \cite<EMAG2v3;>{Meyer2017-add} with Carolina Trough Domains 1--3 (D1--D3, light to dark purple) and the Blake Plateau (BP, grey). Black lines mark seismic profiles used in this study. (bottom) Crustal domains and the analysis method applied to each.}
+\label{fig2}
+\end{figure}
+
+\begin{enumerate}
+\item Domain 1 records breakup magmatism during the final stages of continental extension approximately 195--185 Ma. It spans from the intruded continental crust to 30 km seaward of the ECMA. Landward of the ECMA, magma intruded and modified highly stretched continental crust \cite{Shuck2019-tw,Van-Avendonk2026-aa}. Surface volcanism generated seaward-dipping reflectors \cite<SDRs;>{Austin1990-bf,Oh1995-pe}. We refer to the lower crust with elevated seismic velocities as high-velocity lower crust (HVLC). The HVLC is attributed to igneous addition at depth \cite{Holbrook1993-xa,Holbrook1994a-add,Holbrook1994b-add}, and recent seismic models support this origin \cite{Brandl2023-add,Shuck2019-tw}.
+\item Domain 2 records igneous crust formed approximately 185--170 Ma during a prolonged period of ultraslow extension \cite{Becel2020-wa} above a residual lithospheric mantle lid approximately 7--13 km thick beneath the new crust \cite{Shuck2019-tw}. It begins 30 km seaward of the ECMA, where stretched continental rock is less likely to be present \cite{Shuck2019-tw}, and ends at the landward edge of the BSMA. This fully igneous crust has been termed proto-oceanic \cite{Shuck2019-tw,Becel2020-wa} and formed at estimated half-spreading rates of 6--8 mm/yr \cite{Benson2003-rh}. In the northern Trough, the top of the igneous basement is rough and faulted \cite{Becel2020-wa}. The crust is also thinner than typical oceanic crust and has elevated lower-crustal velocities, consistent with melting limited by the lid in the model of \citeA{Shuck2019-tw}.
+\item Domain 3 includes all crust seaward of the BSMA and records seafloor spreading at a single ridge beginning around 170 Ma, after the lid ruptured \cite{Becel2020-wa}. Half-spreading rates increased to approximately 18--25 mm/yr \cite{Greene2017-yr}, roughly three times the Domain 2 rate. In the northern Trough, the igneous basement is much smoother than in Domain 2 \cite{Becel2020-wa}, and the crustal thickness and velocity structure \cite{Becel2020-wa,Shuck2019-tw} resemble those of typical Jurassic oceanic crust \cite{Van_Avendonk2017-gw}. The decrease in lower-crustal velocity from Domain 2 to Domain 3 has been attributed to rupture of the lid, which allowed shallower melting, together with modest mantle cooling \cite{Shuck2019-tw}.
+\end{enumerate}
+
+Both the ECMA and BSMA can be traced along the entire Carolina Trough \cite{Greene2017-yr}. Because these anomalies provide the reference for defining the crustal domain boundaries, we extend the same boundaries southward to compare crust formed during equivalent stages of rifting. This provides a consistent kinematic framework for testing whether the northern Carolina-style sequence continues toward the Blake Plateau (Figure 2).
+
+\subsection{The Blake Plateau}
+
+South of the BSFZ lies the broad Blake Plateau. The Plateau basin is approximately 350 km wide, compared with 60--80 km for the Carolina Trough \cite{Oh1995-pe}, and seismic reflection data image SDRs beneath its northern part \cite{Oh1995-pe}. New FLAME seismic data indicate more than 20 km of igneous crust beneath the Plateau, possibly formed under the influence of the Sierra Leone/Bahamas hotspot \cite{Brandl2025-add}. The ECMA terminates near the BSFZ \cite<Figure 1;>{Austin1990-bf,Greene2017-yr}. The BSMA weakens across the BSFZ and tapers out seaward of the northern Plateau (dotted outline in Figure 1). The Plateau itself has a broad, low-amplitude positive magnetic anomaly that extends across much of the basin \cite<Figure 2;>{Meyer2017-add}. Without the ECMA and BSMA, we cannot define the same crustal domains on the Blake Plateau. Available age constraints nevertheless place magmatism in both the Carolina Trough and Blake Plateau within the Early to Middle Jurassic \cite{Benson2003-rh,Dillon1988-ie}. Rifting likely began at the same time in both segments \cite{Dillon1988-ie}. SDRs associated with breakup volcanism on the landward side of the Plateau postdate the SDRs just landward of the ECMA along the Carolina Trough \cite{Oh1995-pe}. Crustal breakup may therefore have progressed from north to south, placing the Plateau's exceptional volcanism after Carolina crustal breakup. The Plateau's volcanic crust thus likely formed while the Carolina Trough was still undergoing ultraslow extension \cite<approximately 185--170 Ma;>{Becel2020-wa}, making Domain 2 the Carolina crust closest in age to the Plateau.
+
+\section{Reflection and Refraction Seismic Data}
+
+\subsection{Profiles and coverage}
+
+Five margin-perpendicular profiles cross the study area (Figure 1; Table 1). ENAM01 and ENAM02 sample the northern Carolina-style sequence, FLAME01 and FLAME03 sample the southern Carolina Trough, and FLAME09 crosses the northern Blake Plateau. At their closest approach, the four Carolina profiles lie approximately 600, 365, 95, and 15 km north of the BSFZ, respectively; FLAME09 lies approximately 105 km south of it. ENAM01 crosses the seaward edge of the Baltimore Canyon Trough, the segment north of the Carolina Trough, but shows a similar Carolina-style crustal progression to ENAM02 \cite{Shuck2019-tw}.
+
+\subsection{Multichannel seismic reflection data}
+
+The 2023 FLAME multichannel seismic (MCS) data were acquired during cruise \emph{MGL2309} aboard the \emph{R/V Marcus Langseth}. A 36-airgun array with a total volume of 6,600 in$^{3}$ (108 L) was towed at 10 m depth. The 12-km streamer contained 960 channels at 12.5 m group spacing and was towed at 12 m depth. Shots were fired every 50 m, and 6.25 m common-midpoint bins yielded a nominal fold of 120. The 2014 ENAM data were acquired with the same source volume and shot interval but an 8-km, 636-channel streamer, giving a nominal fold of approximately 80 \cite{Becel2020-wa}. We based FLAME processing on the published ENAM workflow (\shortciteNP{Becel2020-wa}; Figure S1). Processing included surface-noise filtering, gap deconvolution, deghosting, surface-related multiple elimination, predictive deconvolution, zero-phase conversion, velocity analysis and muting, and prestack Kirchhoff depth migration. The migration velocity model combines semblance velocities in the sediments with the wide-angle velocity models at depth, where semblance picks were unreliable. FLAME03 has no wide-angle model, so its deeper velocities were adapted from the nearby FLAME01 model. Figure 3 shows the depth-migrated Carolina sections used in this study (uninterpreted MCS profiles in Figure S2).
+
+% Figure on its own page; caption at the top of the next page
+\begin{figure}[p]
+\noindent\includegraphics[min width=\linewidth,max width=6.9in,max totalheight=8.9in,center]{figures/figure-03.pdf}
+\end{figure}
+\begin{figure}[t]
+\caption{Depth-migrated MCS profiles ENAM01 and ENAM02 \cite{Becel2020-wa} and FLAME01 and FLAME03 (this study) across the Carolina Trough, ordered from north (top) to south (bottom). Black horizon lines mark the seafloor and the interpreted top of acoustic basement in each profile. Carolina Trough crustal domains are marked in purple. Grey shading marks Domain 1, which is excluded from the roughness analysis. Arrows mark seaward-dipping reflectors (SDRs) in Domain 1. Profiles are aligned at the ECMA which is at 175 km seaward. The ENAM01 MCS profile begins just seaward of the ECMA.}
+\label{fig3}
+\end{figure}
+
+\subsection{Wide-angle seismic data}
+
+We acquired wide-angle refraction data during cruise \emph{MGL2310} aboard the \emph{R/V Marcus Langseth} using short-period, four-component ocean-bottom seismometers (OBS) from the United States OBS Instrument Center (OBSIC). We processed FLAME01, a 450-km transect across the southern Carolina Trough, and FLAME09, a 275-km transect across the northern Blake Plateau (Figure 1), parallel to and northeast of FLAME11 of \citeA{Brandl2025-add}. FLAME01 reoccupies BA6, the 1988 reflection and refraction transect described by \citeA{Austin1990-bf} and \citeA{Holbrook1994b-add}. We deployed 32 OBS at 10--13 km spacing between and seaward of the original BA6 stations, increasing sampling within the legacy transect and extending coverage across the BSMA. Thirty instruments returned good data, and we included all nine legacy records analyzed by \citeA{Holbrook1994b-add} (grey OBS station markers in Figure 4). On FLAME09, 21 OBS at approximately 13 km spacing provided in-line coverage across the Plateau; all returned data. We shot both full transects with the same 6,600 in$^{3}$ (108 L) array towed at 10 m depth, firing every 150 m. The longer shot interval, compared with the 50 m MCS spacing, reduced previous-shot noise in the wide-angle records.
+
+% Figure on its own page; caption at the top of the next page
+\begin{figure}[p]
+\noindent\includegraphics[min width=\linewidth,max width=6.9in,max totalheight=8.9in,center]{figures/figure-04.pdf}
+\end{figure}
+\begin{figure}[t]
+\caption{P-wave velocity (Vp) models across the Carolina Trough (ENAM01, ENAM02, and FLAME01, north to south) and the Blake Plateau (FLAME09). ENAM models are from \citeA{Shuck2019-tw}. Sediments (Vp \textless{} 6.0 km/s) are shown in greyscale and basement (Vp \textgreater{} 6.0 km/s) in color; models are shown above the Moho only. Green contours mark Vp = 6.8 and 7.0 km/s. The dotted white line marks the top of the basal third of the crust. Triangles mark ocean-bottom seismometers (OBS); grey triangles on FLAME01 mark legacy BA6 stations. Carolina profiles are aligned at the ECMA, and vertical lines mark the ECMA, BSMA, and domain boundaries.}
+\label{fig4}
+\end{figure}
+
+\subsection{Travel-time tomography}
+
+Compressional-wave velocity (Vp) models for FLAME01 and FLAME09 were created using wide-angle arrival times and the top of acoustic basement picked on the co-located MCS data (Figure 4; uninterpreted models in Figure S3). We picked 16,690 arrivals on FLAME01 and 13,519 on FLAME09, including sedimentary refractions (Ps), crustal refractions (Pg), Moho reflections (PmP), and mantle refractions (Pn). Pg rays turn mainly within the upper half of the crystalline crust, so lower-crustal velocity is constrained primarily by PmP. These reflections also constrain Moho depth, creating a velocity--depth trade-off. Representative record sections and their ray paths appear in Figure 5. On FLAME09, usable Ps arrivals extend to approximately 70 km source--receiver offset, Pg to approximately 160 km, and PmP and Pn to approximately 200 km. Usable offsets on FLAME01 are shorter and decrease seaward.
+
+\begin{figure}
+\noindent\includegraphics[min width=\linewidth,max width=6.9in,max totalheight=7.71in,center]{figures/figure-05.pdf}
+\caption{Representative wide-angle data and ray paths for FLAME01 (a) and FLAME09 (b). (a) Record sections are shown for ocean-bottom seismometers (OBS) 106, 119, and 125 on FLAME01 and (b) OBS 207 and 219 on FLAME09. Colored lines show picked sedimentary refractions (Ps, orange), crustal refractions (Pg, blue), Moho reflections (PmP, pink), and mantle refractions (Pn, green). Black dashed lines show modeled travel times for the picked arrivals. Lower panels show ray paths through the preferred velocity model, colored by phase.}
+\label{fig5}
+\end{figure}
+
+We inverted the picks with VMTomo, which jointly solves for two-dimensional velocity structure and layer-boundary geometry and seeks the smoothest model that fits the data within tolerance \cite{Van_Avendonk2004-od}. We constrained acoustic basement with two-way travel times from top of basement picks on the coincident MCS profiles, following the method used for the ENAM inversions \cite{Becel2020-wa,Shuck2019-tw}. Pick uncertainties were assigned based on data quality and ranged from 50 to 150 ms for crustal phases, with an average of 85 ms. The preferred FLAME01 model has a normalized misfit of 0.88 and a root-mean-square (RMS) travel-time residual of 71 ms; the FLAME09 model has a normalized misfit of 0.82 and an RMS residual of 79 ms.
+
+\subsection{Resolution and trade-offs}
+
+Both the spatial resolution of the velocity models and the trade-off between lower-crustal velocity and Moho depth were evaluated for each preferred Vp model. Tomographic smoothing depends on the density and orientation of ray paths, so structures recoverable in the shallow crust may not be resolved at greater depth. We use the generalized inverse to construct a resolution matrix and evaluate recovery of structures at different spatial scales \cite{Van_Avendonk2004-od}. Following \citeA{Van_Avendonk2004-od}, we consider resolution values greater than 0.5 adequate for interpretation. Dense ray coverage resolves elliptical test structures approximately 16 km wide and 6 km high in the sediments and shallow basement (Figure S4). At greater depth, sparser coverage requires greater spatial averaging; elliptical structures approximately 32 km wide and 12 km high are adequately resolved for lower-crustal velocity and Moho geometry (Figures 6a and 6c). We do not interpret lateral variations in crustal thickness or lower-crustal velocity changes smaller than the 32 $\times$ 12 km scale.
+
+\begin{figure}
+\noindent\includegraphics[min width=\linewidth,max width=6.9in,max totalheight=6.94in,center]{figures/figure-06.pdf}
+\caption{Model resolution and lower-crustal velocity--Moho depth trade-off for FLAME01 (a, b) and FLAME09 (c, d). (a, c) Resolution of elliptical test structures 32 km wide and 12 km high; values \textgreater{} 0.5 are considered adequately resolved \cite{Van_Avendonk2004-od}. White ellipses show resolution along the top of basement and the Moho. The black contour marks Vp = 7.0 km/s, and triangles mark Ocean Bottom Seismometer (OBS) station locations. (b, d) Normalized misfit as lower-crustal velocity and Moho depth are perturbed from the preferred model (star) at 250 km on FLAME01 and 150 km on FLAME09 (arrows in a and c). Numbers give the normalized misfit of the preferred model for the picks used in this trade-off test, and the white contour marks a 10\% increase in normalized misfit above its minimum. Pink bars show the adopted ranges of $\pm$0.6 km and $\pm$0.06 km/s on FLAME01 and $\pm$1.1 km and $\pm$0.08 km/s on FLAME09.}
+\label{fig6}
+\end{figure}
+
+\begin{table}
+\caption{Seismic profiles used in this study, their data sources, and the processing and analyses applied to each. MCS, multichannel seismic; OBS, ocean-bottom seismometer; PSD, power spectral density; HVLC, high-velocity lower crust. Grey shaded boxes indicate previously unpublished seismic data.}
+\label{tab1}
+\centering
+\begin{tabular}{p{0.55in} p{0.65in} p{1.55in} p{2.35in}}
+\hline
+\textbf{Data type} & \textbf{Line name} & \textbf{Data origin} & \textbf{Processing and interpretation} \\
+\hline
+MCS & ENAM01 & Published \cite{Becel2020-wa} & Acoustic basement repicked for PSD roughness analysis \\
+ & ENAM02 & Published \cite{Becel2020-wa} & Acoustic basement repicked for PSD roughness analysis \\
+ & \cellcolor[HTML]{E7E6E6}FLAME01 & \cellcolor[HTML]{E7E6E6}New Acquisition (MGL2309) & \cellcolor[HTML]{E7E6E6}Processed, migrated, and basement interpreted for PSD analysis \\
+ & \cellcolor[HTML]{E7E6E6}FLAME03 & \cellcolor[HTML]{E7E6E6}New Acquisition (MGL2309) & \cellcolor[HTML]{E7E6E6}Processed, migrated, and basement interpreted for PSD analysis \\
+ & \cellcolor[HTML]{E7E6E6}FLAME09 & \cellcolor[HTML]{E7E6E6}New Acquisition (MGL2309) & \cellcolor[HTML]{E7E6E6}Processed and migrated \\
+OBS & ENAM01 & Published \cite{Shuck2019-tw} & H--Vp parameters extracted; Landward HVLC descriptions \\
+ & ENAM02 & Published \cite{Shuck2019-tw} & H--Vp parameters extracted; Landward HVLC descriptions \\
+ & \cellcolor[HTML]{E7E6E6}FLAME01 & \cellcolor[HTML]{E7E6E6}New Acquisition (MGL2310) & \cellcolor[HTML]{E7E6E6}Travel-time picks inverted via VMTomo; H--Vp parameters extracted; Landward HVLC descriptions \\
+ & \cellcolor[HTML]{E7E6E6}FLAME09 & \cellcolor[HTML]{E7E6E6}New Acquisition (MGL2310) & \cellcolor[HTML]{E7E6E6}Travel-time picks inverted via VMTomo; H--Vp parameters extracted \\
+\hline
+\end{tabular}
+\end{table}
+
+We tested the PmP velocity--depth trade-off every 50 km along each profile by perturbing lower-crustal velocity and Moho depth around the preferred model and mapping normalized misfit. Figures 6b and 6d show representative tests from central FLAME01 and FLAME09 (Figures S5 and S6 provide all the 50 km spaced tests). We define permissible models as those within 10\% of the minimum normalized misfit and adopt ranges of $\pm$0.6 km in Moho depth and $\pm$0.06 km/s in lower-crustal velocity on FLAME01, and $\pm$1.1 km and $\pm$0.08 km/s on FLAME09. For ENAM01 and ENAM02, we adopt $\pm$0.6 km in Moho depth and $\pm$0.045 km/s in lower-crustal velocity as representative uncertainties, following the trade-off analysis of \citeA{Shuck2019-tw}.
+
+\section{Analysis and Results}
+
+\subsection{Regional crustal structure}
+
+The three Carolina crustal domains defined in the northern Trough using margin-parallel magnetic anomalies are also recognizable on the southern profiles (Figures 3, 4). A thick sedimentary sequence overlies basement throughout the study area, including a carbonate platform that thickens southward toward the Blake Plateau (Figure 4). We exclude the sedimentary cover when measuring crustal thickness from acoustic basement to the Moho. In the MCS sections, acoustic basement marks the tops of the SDR sequences in Domain 1 or the more chaotic and discontinuous reflectivity in Domains 2 and 3 (Figure 3). The Carolina profiles show the following features in each domain:
+
+\begin{enumerate}
+\item Domain 1 contains SDR packages beneath the sedimentary cover (labeled in Figure 3) and crust that thins seaward from approximately 30 km to less than 10 km toward the ECMA (Figure 4). It is the only Carolina domain that likely contains remnants of continental crust. Basement deepens and the Moho shallows seaward, so the crust thins from both above and below. Lower-crustal velocities increase with depth and exceed 7.0 km/s near the base of the crust (green 7.0 km/s contour in Figure 4). On FLAME01, this high-velocity layer is much thicker than on ENAM01 or ENAM02. The earlier BA6 model along the same transect also shows this broad high-velocity layer \cite{Holbrook1994b-add}.
+\item Domain 2 contains approximately 7--9 km of crust on all three wide-angle Carolina profiles (Figure 4). Unlike Domain 1, it does not thin seaward and is not interpreted to contain continental crust. Basement is rough and faulted, with the greatest relief of any domain on all four MCS profiles (Figure 3). Lower-crustal velocities exceed 7.0 km/s throughout Domain 2, and the crust is slightly thicker on FLAME01 than on ENAM01 or ENAM02 (Figure 4).
+\item Domain 3 has smoother basement than Domain 2 on all four MCS profiles (Figure 3). On all three wide-angle Carolina profiles, the crust thickens locally at the BSMA and is about 8 km thick farther seaward (Figure 4). Lower-crustal velocities are generally lower than in Domain 2, but similar across all three profiles (Figure 4).
+\end{enumerate}
+
+The Blake Plateau differs from the Carolina Trough in both crustal thickness and structure. FLAME09 shows extensive SDR sequences (Figure S2), approximately 22 km thick crust, and a thick interval of lower-crustal velocities above 7.0 km/s (Figure 4). Acoustic basement follows the upper surface of the SDR sequence and corresponds to an increase in Vp in the wide-angle model. The thick crust and high lower-crustal velocities extend along the entire FLAME09 profile, with no indication of a continental contribution to the measured basement velocities. FLAME09 does not show the combination of crustal features characteristic of any Carolina domain, nor does it show the same seaward progression. These observations support treating the Blake Plateau as a thick igneous crustal section distinct from the Carolina Trough.
+
+\subsection{Crustal thickness and lower-crustal velocity}
+
+\subsubsection{Approach}
+
+We use igneous crustal thickness (H) and lower-crustal Vp from the wide-angle models (Figure 4) to compare relative melting conditions beneath the Blake Plateau and the Carolina Trough. The H--Vp analysis tests whether differences in mantle temperature, lithospheric restriction of melting, or active upwelling can explain the shift from the Carolina Trough to the Blake Plateau. It also evaluates changes in melting conditions between Domains 2 and 3 within the Carolina Trough. The analysis requires fully igneous crust and lower-crustal velocities minimally affected by porosity and alteration, so we analyze only the Blake Plateau and Domains 2 and 3 of the Carolina Trough profiles. We exclude Domain 1 because it likely contains remnants of continental crust whose contribution to H and Vp is difficult to separate from that of the extrusive and intrusive igneous material. H records the volume of melt emplaced in fully igneous crust, and lower-crustal Vp constrains crustal composition and, through it, the pressure and degree of mantle melting \cite{Korenaga2002-gq}. A one-dimensional mantle melting model predicts the effect of each control on H and Vp \cite{Holbrook2001-aw,Korenaga2002-gq}. With constant upwelling and lithospheric lid thickness, hotter mantle increases both crustal thickness and Vp. With constant mantle temperature and upwelling, a residual lithospheric lid truncates melting at its base and thins the crust with little change in Vp. With constant temperature and lid thickness, more vigorous active upwelling, in which mantle rises faster than the plates separate, thickens the crust with little change in Vp.
+
+All comparisons use the same definitions of H and Vp. H is the thickness from the top of acoustic basement to the Moho. Lower-crustal Vp is the harmonic mean of the basal third of the crust \cite{Shuck2019-tw}. This definition samples the thick Plateau crust and the thinner Carolina crust at the same relative depth, regardless of total thickness (Figure 4). The basal third lies entirely in crust faster than 6.8 km/s on all analyzed lines and domains (Figure 4), where velocities are least affected by porosity and alteration \cite{Kelemen1995-oe,Korenaga2002-gq}. We calculate H and Vp in 70-km windows stepped every 35 km to account for the approximately 32-km resolution of the lower crust and Moho (Figure 6), then average these values over each domain (Figure 7). We exclude the seaward 20 km of every profile and the landward 20 km of FLAME09, where model resolution decreases (Figure 6). Uncertainties come from velocity--Moho trade-off tests on FLAME01 and FLAME09 (Figure 6) and on the ENAM profiles \cite{Shuck2019-tw}.
+
+\begin{figure}
+\noindent\includegraphics[min width=\linewidth,max width=6.9in,max totalheight=6.75in,center]{figures/figure-07.pdf}
+\caption{Igneous crustal thickness (H) versus lower-crustal Vp for Carolina Trough Domain 2 (squares) and Domain 3 (triangles) on ENAM01 (yellow), ENAM02 (red), and FLAME01 (green), and for the Blake Plateau on FLAME09 (black circle). Vp is the harmonic mean of the basal third of the crust, corrected to 600 MPa and 400 \textdegree{}C (Supplementary Text S1). Values are domain averages of 70-km windows stepped every 35 km. Error bars show the velocity--Moho trade-off uncertainties, and shaded ellipses group the domains. Curves are from the mantle melting model of \citeA{Korenaga2002-gq}. Solid grey lines show mantle potential temperature (Tp), and dotted lines show residual lid thickness (b, in km) for passive upwelling ($\chi$ = 1; light grey field). The thick black line is lid-free passive upwelling (b = 0, $\chi$ = 1), and dashed lines are active upwelling (b = 0, $\chi$ = 2 and 4; dark grey field). Curved arrows show the H--Vp trends expected from heating and from lid removal, starting from Domain 2.}
+\label{fig7}
+\end{figure}
+
+The melting model in Figure 7 treats melting in a vertical column and relates H and Vp to mantle potential temperature (Tp), the thickness of the residual lid beneath the new crust (b), and active-upwelling ratio ($\chi$) \cite{Korenaga2002-gq}. We correct Vp to the model reference conditions of 600 MPa and 400 \textdegree{}C (Text S1). The model includes active upwelling ($\chi$ \textgreater{} 1) only where no lid remains, so Figure 7 shows passive-upwelling curves ($\chi$ = 1) for a range of lid thicknesses and lid-free curves for $\chi$ = 2 and $\chi$ = 4. The model comparisons test which melting controls explain the relative shifts in H--Vp space rather than estimating absolute mantle conditions. Absolute Tp and b estimates depend on the melting model, but relative differences between adjacent areas with a similar mantle source are more robust \cite{Korenaga2002-gq}.
+
+\subsubsection{Results}
+
+The Blake Plateau crust is much thicker than either Carolina domain, but its lower-crustal Vp is similar to Domain 2. FLAME09 crust is 22.2 km thick, 2.5--3.2 times the Domain 2 and Domain 3 crustal thickness (Figure 7). The FLAME09 Vp is 7.34 km/s, only 0.02--0.05 km/s higher than Domain 2, a difference smaller than the reported $\pm$0.08 km/s uncertainty. FLAME09 Vp is 0.12--0.16 km/s higher than Domain 3, a difference larger than the uncertainty of either measurement (Figure 7). On FLAME09, the basal third of the crust sits deeper below the 7.0 km/s contour than on the Carolina lines (Figure 4), which biases the FLAME09 harmonic-mean Vp toward the fastest part of the lower crust.
+
+From Domain 2 to the Blake Plateau, the shift in H--Vp space is mainly toward lower b values, with a smaller component toward higher Tp (Figure 7). From Domain 3 to the Plateau, the shift follows the lid-free passive-upwelling curve (b = 0, $\chi$ = 1) toward higher Tp (Figure 7).
+
+Along strike within the Carolina Trough, only Domain 2 crustal thickness differs by more than the uncertainties (Figure 7):
+
+\begin{enumerate}
+\item Domain 2 crustal thickness differs along strike, whereas lower-crustal Vp does not (Figure 7). Domain 2 is 8.0 km thick on ENAM01, 7.0 km on ENAM02, and 8.7 km on FLAME01. The thinnest crust occurs on the middle profile, ENAM02, so thickness does not increase consistently southward. In H--Vp space, ENAM01 and FLAME01 plot toward a thinner lid (lower b) than ENAM02, and all three plot well above the lid-free curve, at b of approximately 25--40 km (Figure 7). A petrological melting model gives a thinner lid of approximately 7--13 km beneath the new crust of ENAM01 and ENAM02 (\shortciteNP{Shuck2019-tw}; Text S1), but both models require a lid beneath Domain 2.
+\item Domain 3 is 8.2--8.6 km thick, with Vp of 7.18--7.22 km/s. Neither value differs along strike by more than the uncertainties. Domain 3 differs from Domain 2 mainly in lower-crustal Vp, which is approximately 0.1 km/s slower in Domain 3. Domain 3 plots near the lid-free, passive-upwelling curve (b = 0, $\chi$ = 1), toward a thinner lid and lower Tp than Domain 2 (Figure 7).
+\end{enumerate}
+
+\subsection{Basement roughness}
+
+\subsubsection{Approach}
+
+We use basement roughness from the Carolina Trough MCS sections (Figure 3) to test for a southward increase in magmatism. The roughness test uses the MCS data, so it is independent of the crustal thickness, lower-crustal velocity, and HVLC measurements from the wide-angle models. For oceanic crust, roughness increases as spreading slows \cite{Ehlers2009-yk,Malinverno1991-lt}. We restrict the analysis to Domains 2 and 3, the fully igneous crust that can be compared with modern spreading centers.
+
+In the northern Carolina Trough, Domain 2 basement consists of fault-bounded blocks up to 1--1.2 km high and spaced 5--15 km apart, whereas Domain 3 basement is smoother and only slightly faulted (\shortciteNP{Becel2020-wa}; Figure 3). Such faults accumulate larger offsets when dikes accommodate less of the extension \cite{Buck2005-gq,Goff1997-add}. Basement roughness can also change for reasons other than melt availability; for example, exhumed mantle at melt-poor ultraslow ridges can form smooth seafloor at similar spreading rates \cite{Cannat2006-zw}. The basement picks for Domains 2 and 3 on ENAM01, ENAM02, FLAME01, and FLAME03, however, lack the broad, rounded ridges typical of exhumed-mantle seafloor (Figure 3). We use roughness to test how much of the extension was accommodated by magmatism at similar spreading rates \cite{Sauter2018-ps}.
+
+In the Carolina Trough, Domain 2 formed at ultraslow and Domain 3 at slow spreading rates. \citeA{Benson2003-rh} estimated a model-dependent half-spreading rate of 6--8 mm/yr for Domain 2. The ECMA--BSMA interval has a nearly constant width and contains the same parallel magnetic lineations along the Trough \cite{Greene2017-yr}, so all four Domain 2 profiles likely formed at similar rates. Regional estimates of early half-spreading rates seaward of the BSMA range from approximately 18 mm/yr in the north at ENAM01 to approximately 25 mm/yr in the south at FLAME03 \cite{Greene2017-yr}.
+
+We measure the RMS roughness of the basement horizons on ENAM01, ENAM02, FLAME01, and FLAME03 (Figure 3), after repicking the published ENAM horizons with the same criteria used for the FLAME data. Our method adapts the spectral approach of \citeA{Lallemand2018-ms} to single seismic profiles (Texts S2 and S3; Figures S7--S10). We remove a second-order trend from each horizon, calculate its power spectral density (PSD), and define RMS roughness as the square root of the spectral power within a wavelength band. Unlike a single RMS deviation of basement depth \cite{Becel2020-wa,Malinverno1991-lt}, this measures relief at specific wavelengths, so profiles can be compared at the same spatial scale. We use the 5--15 km band, which matches the approximate spacing of fault blocks on the MCS profiles (Figure 3). A Fresnel-zone calculation shows that 5-km wavelengths are well resolved on all four profiles (Figure S10). The 15-km upper limit was selected because features at longer wavelengths are less directly tied to the fault-block relief and are sampled by fewer cycles within each domain. To compare with modern seafloor, we applied the modified \citeA{Lallemand2018-ms} method to shipborne bathymetry across active spreading centers \cite{Ryan2009-eh}, which also resolves the 5--15 km band. An inverse power-law trend was then fit to the bathymetric RMS roughness against half-spreading rates from \citeA{Seton2020-lw} (Figure S7).
+
+\subsubsection{Results}
+
+The character of the acoustic basement, which marks the top of the igneous crust, changes from Domain 2 to Domain 3 on all four Carolina MCS profiles (Figure 3). The roughness analysis quantifies this change as a seaward smoothing of basement relief, from 99--169 m in Domain 2 to 67--80 m in Domain 3 (Figure 8). This seaward smoothing matches the pattern measured on the ENAM profiles with a different method \cite{Becel2020-wa}. Longer-wavelength bands and the total band (15--40 km and 5--40 km) also show the seaward smoothing from Domain 2 to Domain 3, but not the north--south grouping in Domain 2 described below (Figure S9).
+
+\begin{figure}
+\noindent\includegraphics[min width=\linewidth,max width=6.9in,max totalheight=6.94in,center]{figures/figure-08.pdf}
+\caption{RMS basement roughness in the 5--15 km wavelength band versus half-spreading rate for Domain 2 (squares) and Domain 3 (triangles) on ENAM01 (yellow), ENAM02 (red), FLAME01 (green), and FLAME03 (blue). The FLAME03 square is drawn smaller because it overlaps FLAME01. Domain 2 is plotted at 8 mm/yr, the upper end of the 6--8 mm/yr estimate \cite{Benson2003-rh}. Domain 3 is plotted at 18--25 mm/yr, increasing southward \cite{Greene2017-yr}. Grey crosses show modern spreading centers measured with the same method, and the grey curve is the power-law fit to them (Figure S7). Shaded ellipses group the domains.}
+\label{fig8}
+\end{figure}
+
+Along strike, only Domain 2 roughness differs, forming northern and southern groups (Figure 8):
+
+\begin{enumerate}
+\item Domain 2 basement is smoother in the south than in the north at 5--15 km wavelengths (Figure 8). RMS roughness is 137 and 169 m on the northern profiles (ENAM01 and ENAM02) but 100 and 99 m on the southern profiles (FLAME01 and FLAME03). The profiles form two distinct groups rather than smoothing steadily southward, with the roughest basement on the middle profile, ENAM02. The northern profiles fall close to the 140--168 m predicted by the modern spreading rate to roughness relationship at 6--8 mm/yr \cite{Benson2003-rh}, whereas the southern profiles are 40--70 m smoother, placing them near the lower end of the range for modern ultraslow spreading centers (Figure 8). Spreading rate alone cannot explain the north--south smoothing in Domain 2.
+\item Domain 3 roughness is similar on all four profiles and matches the 68--84 m predicted by the modern trend at 18--25 mm/yr (Figure 8). Differences between the surveys, including their MCS velocity models \cite{Becel2020-wa}, are therefore unlikely to explain the north--south grouping in Domain 2.
+\end{enumerate}
+
+\subsection{High-velocity lower crust landward of the ECMA}
+
+\subsubsection{Approach}
+
+For Domain 1, the landwardmost domain of the Carolina Trough (Figure 2), we use the wide-angle velocity models (Figure 4) to examine the volume and velocity of material intruded during breakup. Domain 1 is the only Carolina domain that likely contains remnants of continental crust. Estimates of continental lower-crustal velocity allow us to roughly distinguish intrusive additions in this domain, although extrusive additions remain harder to separate from the continental crust. Onshore, continental crust is 32--35 km thick, and only its lowest few kilometers reach approximately 7.0--7.1 km/s \cite{Marzen2019-hm,Van-Avendonk2026-aa}. Beneath the ECMA, where the crust thinned to 10--15 km, our models show material faster than 7.0 km/s in the lower crust (Figure 4). Thinning would also thin the basal high-velocity layer of the original continental crust, so this excess of \textgreater7.0 km/s material most likely records mafic material added during breakup \cite{Kelemen1995-oe}. We therefore define HVLC as crust faster than 7.0 km/s \cite{Marzen2020-xm}, outlined by the green 7.0 km/s contour in Figure 4, and use its thickness as a proxy for intrusive magmatism in this domain.
+
+We test whether southern Domain 1 has thicker HVLC, faster HVLC, or both. This test is different from the H--Vp analysis of Domains 2 and 3 but follows the same logic. Thicker HVLC would indicate more igneous addition, whereas a higher mean HVLC velocity would indicate melting at higher pressure or temperature \cite{Kelemen1995-oe}. We compare the same 100-km interval immediately landward of the ECMA on the three Carolina profiles with wide-angle data (ENAM01, ENAM02, and FLAME01), excluding the transitional part of Domain 1 seaward of the anomaly. Along each interval, we align one-dimensional velocity profiles at the Moho to compare how Vp increases toward the base of the crust (Figure 9a), and we measure HVLC thickness (Figure 9b) and the distribution of the HVLC velocities (Figure 9c). Uncertainty in HVLC thickness comes from the published trade-off values for the ENAM models \cite{Shuck2019-tw} and from our velocity--Moho trade-off test for FLAME01 (Figures 6b, 9b).
+
+\begin{figure}
+\noindent\includegraphics[min width=\linewidth,max width=6.9in,max totalheight=7.30in,center]{figures/figure-09.pdf}
+\caption{High-velocity lower crust (HVLC; Vp \textgreater{} 7.0 km/s) in the 100 km landward of the ECMA on ENAM01 (yellow), ENAM02 (red), and FLAME01 (green). (a) One-dimensional Vp profiles aligned at the Moho. Lines show the average velocity profile over the 100-km interval and shading shows $\pm$1 standard deviation; the dashed line marks 7.0 km/s. (b) HVLC thickness versus distance landward of the ECMA; shading shows the velocity--Moho trade-off uncertainty. (c) Distribution of HVLC velocities, with the harmonic mean (black line and value) and 90th percentile (grey line).}
+\label{fig9}
+\end{figure}
+
+\subsubsection{Results}
+
+Southern Domain 1 has much thicker HVLC than northern Domain 1 (Figure 9b). Averaged over the 100-km interval, HVLC is 2.3 and 3.3 km thick on ENAM01 and ENAM02 but 11.4 km thick on FLAME01, a separation that far exceeds the velocity--Moho trade-off uncertainty. On average, Vp exceeds 7.0 km/s up to 11 km above the Moho for FLAME01, compared with $\leq$4 km on the northern profiles (Figure 9a). HVLC thickness along the Domain 1 interval shows where this difference develops. In the first 15 km landward of the ECMA, all three profiles have 5--7 km of HVLC, but only FLAME01 has HVLC across the full 100-km interval, reaching a maximum thickness of 16 km (Figures 4, 9b). The HVLC on FLAME01 is thicker than on the northern profiles, but it is not faster. Harmonic-mean HVLC Vp is 7.16 km/s on ENAM01, 7.29 km/s on ENAM02, and 7.22 km/s on FLAME01 (Figure 9c), so the fastest HVLC is on the middle profile, ENAM02, rather than on FLAME01. On ENAM02, HVLC velocities are bimodal and include crust faster than 7.5 km/s (Figures 4, 9c). FLAME01 contains no material faster than 7.5 km/s and has a lower 90th-percentile velocity than ENAM02 (Figure 9c). HVLC thickness increases southward, particularly between ENAM02 and FLAME01, without a corresponding increase in HVLC velocity.
+
+\section{Discussion}
+
+\subsection{The Carolina Trough and Blake Plateau meet at a sharp boundary}
+
+None of the Carolina profiles (ENAM01, ENAM02, FLAME01, and FLAME03) record crust similar to the Blake Plateau (FLAME09), making the Plateau a distinct, exceptionally magmatic segment. Across the Carolina Trough, the crust records three stages of rifting from land to sea (Figure 2). Closest to land, Domain 1 is thinned continental crust with lower-crustal intrusions and seaward-dipping volcanic flows formed during breakup \cite<approximately 195--185 Ma;>{Shuck2019-tw,Van-Avendonk2026-aa}. In the northern Trough, depth-dependent stretching broke the crust before the mantle lithosphere, leaving a residual lid that limited melting \cite{Shuck2019-tw}. Domain 2 formed above this lid during a prolonged period of ultraslow extension \cite<approximately 185--170 Ma;>{Becel2020-wa}. When the lid finally ruptured (approximately 170 Ma), localized seafloor spreading formed Domain 3 \cite{Shuck2019-tw}. Rifting likely began at the same time in both segments, but Plateau extension and volcanism continued while Domain 2 formed \cite{Dillon1988-ie,Oh1995-pe}. The Plateau has about 22 km of igneous crust, roughly three times as much as Domain 2 on the Carolina Trough (7--9 km; Figure 10).
+
+% Figure on its own page; caption at the top of the next page
+\begin{figure}[p]
+\noindent\includegraphics[min width=\linewidth,max width=6.9in,max totalheight=8.9in,center]{figures/figure-10.pdf}
+\end{figure}
+\begin{figure}[t]
+\caption{Schematic summary of along-strike crustal change. Interpreted cross sections of (a) the northern Carolina Trough (ENAM02), (b) the southern Carolina Trough (FLAME01), and (c) the Blake Plateau (FLAME09), combining co-located Vp models and MCS images. Colors show Vp, with orange \textless{} 7.0 km/s, light green 7.0--7.2 km/s, dark green 7.2--7.5 km/s, and dark blue \textgreater{} 7.5 km/s. Dark shading marks crust that likely includes continental crust. White shading marks crust formed after the residual lithospheric lid ruptured. Labels and the vertical arrow mark the main north--south differences in the Carolina Trough. Vertical exaggeration 4:1. (d) Summary map with the locations of a--c. Grey arrows show the southward increase in HVLC thickness in Domain 1 and basement smoothness in Domain 2. Arrows show the direction of each change, not its magnitude or rate. The white band marks the abrupt change in rifted crust at the Blake Spur Fracture Zone (BSFZ).}
+\label{fig10}
+\end{figure}
+
+Magnetic anomalies and basin morphology place the boundary between the Blake Plateau and the Carolina Trough at the BSFZ (\shortciteNP{Dillon1988-ie,Greene2017-yr}; Figure 10d), and our seismic data support this location. In the upper crust, FLAME03 is the southernmost Carolina profile, within 50 km of the BSFZ, and it shows the Carolina sequence of crustal domains. In the lower crust, Domain 2 on FLAME01, less than 100 km from the BSFZ, still indicates the presence of a residual lid similar to the one beneath the northern Carolina Trough profiles (Figure 7). The Carolina structure persists to within 50 km of the BSFZ, and 22-km-thick Plateau crust lies south of it, so the two segments meet at a sharp boundary (Figures 10a--10d).
+
+Some features indicate more magmatism in the southern Carolina Trough than in the north, but none approaches the magmatism of the Blake Plateau. The largest difference is in the breakup crust of Domain 1. On the southern Carolina Trough profile (FLAME01), HVLC averages 11.4 km thick, compared with 2.3--3.3 km on the northern ENAM profiles (Figure 9b). The thicker HVLC records more intrusive material in the south, but it is no faster on average (Figure 9c), so its mean velocity gives no evidence of melting at higher pressure or temperature \cite{Kelemen1995-oe}. On average, Domain 1 crust is about 3--5 km thicker on FLAME01 than on the ENAM profiles (Figure 4), much less than the 8--9 km difference in HVLC, so more of the southern crust consists of intrusions into stretched continental crust. Breakup magma in the south also intruded a wider zone of stretched continental crust, reaching the full 100 km imaged landward of the ECMA rather than focused near the ECMA as in the north (Figure 9b). Domain 2 differs much less along strike and is thinnest on the middle profile, ENAM02 (Figure 7). This pattern suggests local differences in lid thickness control magmatism \cite{Shuck2019-tw}, rather than progressive lid thinning or mantle warming toward the Plateau. Domain 2 basement is smoother on the southern profiles, which suggests that dikes took up more of the extension and faults less \cite{Buck2005-gq,Sauter2018-ps}. Roughness drops between ENAM02 and FLAME01 rather than decreasing steadily southward, and ENAM02, which has the thinnest Domain 2 crust, also has the roughest basement (Figure 8). On all four profiles, roughness is similar to that at modern ultraslow spreading centers. Domain 3 crust is similar in thickness, velocity, and roughness on every profile (Figures 7, 8). Along-strike differences are greatest in the breakup crust of Domain 1, smaller and less systematic in the ultraslow-extension crust of Domain 2 and largely absent in the seafloor-spreading crust of Domain 3.
+
+Magma addition can weaken the lithosphere and facilitate breakup \cite{Bialas2010-vj,Buck2006-xt}, raising the question of whether the thicker breakup intrusions in southern Domain 1 ruptured the lid sooner and narrowed Domain 2. Yet Domain 2 maintains its width across every Carolina profile, from ENAM01 in the north to FLAME03 near the BSFZ. The major magnetic anomalies on either side of Domain 2, the ECMA and BSMA, are parallel (Figure 1). This parallel geometry indicates that the plates separated by a similar distance between the times the two anomalies formed, so Domain 2 has a similar width and average spreading rate along the Trough \cite{Greene2017-yr}. The thicker breakup intrusions in the south therefore did not rupture the lid sooner, and crust formed above the lid extends to within 50 km of the Blake Plateau.
+
+\subsection{A thinner or absent lithospheric lid beneath the Blake Plateau}
+
+The crustal thickness and lower-crustal velocity contrast between the Blake Plateau and the Carolina Trough favors greater lithospheric thinning beneath the Plateau over mantle warming alone. Crustal thickness and lower-crustal velocity record the melting conditions that produced the igneous crust in each rift segment \cite{Korenaga2002-gq}. These conditions are best compared in crust that formed at about the same time \cite{Korenaga2002-gq}, because mantle conditions can change as rifting proceeds \cite{Shuck2019-tw}. For this reason, we compare the Plateau with Domain 2, the Carolina crust closest in age to the Plateau (Figure 7). The Plateau crust is much thicker than Domain 2 crust, yet their lower-crustal velocities are similar. With a thinner lid, the mantle can upwell and melt to shallower depths, which thickens the crust with little change in Vp. In contrast, melting within a hotter mantle increases both crustal thickness and Vp \cite{Korenaga2002-gq}. Thicker crust with a similar Vp is therefore consistent with a much thinner lid beneath the Plateau than beneath Domain 2. The lid may even have been absent.
+
+Mantle warming, such as from the Sierra Leone/Bahamas hotspot \cite{Brandl2025-add}, active upwelling, and differences in source composition may also have contributed to the Plateau's exceptional magmatism. In the melting model \cite{Korenaga2002-gq}, the Plateau plots at a mantle potential temperature approximately 50 \textdegree{}C higher than Domain 2, so a modest temperature increase between the segments is possible (Figure 7). Because the basal third of the crust on FLAME09 sits deeper below the 7.0 km/s contour than on the Carolina profiles (Figure 4), the Plateau Vp and this temperature increase may be slightly overestimated. Active upwelling can also thicken crust without a comparable increase in Vp \cite{Holbrook2001-aw,Korenaga2002-gq}. The Plateau plots on the lid-free, passive-upwelling curve (b = 0, $\chi$ = 1), so the melting model result does not require active upwelling (Figure 7). A more fertile mantle source alone is also less likely, because it would produce thicker crust with lower Vp \cite{Korenaga2002-gq}, whereas the Plateau and Domain 2 have similar Vp. The sharp boundary between the segments also favors a thinner lid beneath the Plateau. Whereas changes in mantle temperature and active upwelling produce broad gradients in melt supply across hundreds of kilometers \cite{Holbrook2001-aw,White1989-ct}, lid thickness can change abruptly across a segment boundary \cite{Lundin2023-dx}. A thick lid beneath the Carolina Trough and a much thinner or absent lid beneath the Blake Plateau can account for both the contrast in magmatism and the sharp boundary between the segments.
+
+\subsection{Inherited lithosphere may set the segment boundary}
+
+Inherited lithospheric structure across the BSFZ could explain why the mantle lithosphere thinned more beneath the Blake Plateau than beneath the Carolina Trough. The BSFZ lies near the debated offshore projection of the continental suture between the accreted island-arc terranes to the north and the Gondwanan continental fragment to the south \cite<Figure 1;>{Boote2016-iw,Boote2018-ym}, allowing for an inherited contrast in lithospheric rheology \cite{Dillon1988-ie}. Neighboring rift segments with different lower-crustal strength can develop contrasting widths and breakup histories \cite{Gouiza2021-ov}. The mantle lithosphere can rupture before the crust where a weak lower crust separates a stronger upper crust and mantle lithosphere \cite{Huismans2011-yl,Lu2021-ov}. Mantle upwelling can then supply melt beneath crust that is still extending across a broad region, allowing greater igneous accumulation \cite{Lu2021-ov}. We speculate that the mantle lithosphere beneath the Blake Plateau ruptured before or simultaneously with the crust, leaving little or no residual lid, whereas depth-dependent stretching left a lid beneath the Carolina Trough after crustal breakup. This contrast offers a possible explanation for the juxtaposition of the narrower, less magmatic Carolina Trough crust and the wide, strongly magmatic Blake Plateau, which formed beside it at about the same time.
+
+Large along-strike changes in breakup magmatism also occur at other volcanic margins, such as East Greenland, where high-velocity lower crust varies strongly along strike \cite{Voss2009-bk}. The Carolina Trough shows that such changes can occur within a single segment underlain by a thick lithospheric lid. HVLC is three to five times as thick in the south as in the north (Figure 9b). The increase in breakup magmatism within the Carolina Trough does not mark the boundary with the Blake Plateau. Mapping the extent of crust formed above a residual lithospheric lid, rather than where magmatism increases, may therefore better locate the boundaries of exceptionally magmatic segments at other volcanic margins \cite{Koopmann2014-ee}.
+
+\section{Conclusions}
+
+The influence of the mantle lithosphere on melt production is recorded in the crust formed during continental breakup. Crustal thickness and lower-crustal velocity record relative melting conditions. Comparing crustal thickness and lower-crustal velocity within and between rift segments maps where melting conditions change along a margin. Along the southeastern U.S. margin, igneous crust beneath the Blake Plateau is about three times as thick as crust of similar age in the neighboring Carolina Trough (approximately 22 km versus 7--9 km), yet their lower-crustal velocities are similar. Along the Carolina Trough, every seismic profile up to the boundary with the Blake Plateau records the same progression from breakup magmatism, through ultraslow extension above a residual lithospheric lid, to seafloor spreading. This progression does not change despite the southward increase in breakup magmatism, from 2.3--3.3 km to 11.4 km of high-velocity lower crust. Together, these observations favor a residual lithospheric lid that restricted melting throughout the Carolina Trough but was much thinner or absent beneath the Blake Plateau, rather than mantle warming alone. A thinner lid beneath the Plateau allows melting to continue to shallower depths, producing substantially more magma. Lithospheric thickness can change abruptly along a margin, whereas mantle temperature typically varies over hundreds of kilometers, so a change in lithospheric thickness can also explain the sharp boundary between the Blake Plateau and the Carolina Trough. More broadly, differences in lithospheric thinning may explain both the volume of magma produced during continental breakup and why exceptional magmatism is confined to particular rift segments.
+
+
+%%
+
+%  Numbered lines in equations:
+%  To add line numbers to lines in equations,
+%  \begin{linenomath*}
+%  \begin{equation}
+%  \end{equation}
+%  \end{linenomath*}
+
+
+
+%% Enter Figures and Tables near as possible to where they are first mentioned:
+%
+% DO NOT USE \psfrag or \subfigure commands.
+%
+% Figure captions go below the figure.
+% Acronyms used in figure captions will be spelled out in the final, published version.
+
+% Table titles go above tables;  other caption information
+%  should be placed in last line of the table, using
+% \multicolumn2l{$^a$ This is a table note.}
+% NOTE that there is no difference between table caption and table heading in the final, published version
+%
+%----------------
+% EXAMPLE FIGURES
+%
+% \begin{figure}
+% \includegraphics{example.png}
+% \caption{caption}
+% \end{figure}
+%
+% Giving latex a width will help it to scale the figure properly. A simple trick is to use \textwidth. Try this if large figures run off the side of the page.
+% \begin{figure}
+% \noindent\includegraphics[width=\textwidth]{anothersample.png}
+%\caption{caption}
+%\label{pngfiguresample}
+%\end{figure}
+%
+%
+% If you get an error about an unknown bounding box, try specifying the width and height of the figure with the natwidth and natheight options. This is common when trying to add a PDF figure without pdflatex.
+% \begin{figure}
+% \noindent\includegraphics[natwidth=800px,natheight=600px]{samplefigure.pdf}
+%\caption{caption}
+%\label{pdffiguresample}
+%\end{figure}
+%
+%
+% PDFLatex does not seem to be able to process EPS figures. You may want to try the epstopdf package.
+%
+
+%
+% ---------------
+% EXAMPLE TABLE
+%
+% \begin{table}
+% \caption{Time of the Transition Between Phase 1 and Phase 2$^{a}$}
+% \centering
+% \begin{tabular}{l c}
+% \hline
+%  Run  & Time (min)  \\
+% \hline
+%   $l1$  & 260   \\
+%   $l2$  & 300   \\
+%   $l3$  & 340   \\
+%   $h1$  & 270   \\
+%   $h2$  & 250   \\
+%   $h3$  & 380   \\
+%   $r1$  & 370   \\
+%   $r2$  & 390   \\
+% \hline
+% \multicolumn{2}{l}{$^{a}$Footnote text here.}
+% \end{tabular}
+% \end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SIDEWAYS FIGURES and TABLES
+% AGU prefers the use of {sidewaystable} over {landscapetable} as it causes fewer problems.
+%
+% \begin{sidewaysfigure}
+% \includegraphics[width=20pc]{figsamp}
+% \caption{caption here}
+% \label{newfig}
+% \end{sidewaysfigure}
+%
+%  \begin{sidewaystable}
+%  \caption{Caption here}
+% \label{tab:signif_gap_clos}
+%  \begin{tabular}{ccc}
+% one&two&three\\
+% four&five&six
+%  \end{tabular}
+%  \end{sidewaystable}
+
+%% If using numbered lines, please surround equations with \begin{linenomath*}...\end{linenomath*}
+%\begin{linenomath*}
+%\begin{equation}
+%y|{f} \sim g(m, \sigma),
+%\end{equation}
+%\end{linenomath*}
+
+%%% End of body of article
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Optional Appendices go here
+%
+% The \appendix command resets counters and redefines section heads
+%
+% After typing \appendix
+%
+%\section{Here Is Appendix Title}
+% will show
+% A: Here Is Appendix Title
+%
+%\appendix
+%\section{Here is a sample appendix}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Optional Glossary, Notation or Acronym section goes here:
+%
+% Glossary is only allowed in Reviews of Geophysics
+%  \begin{glossary}
+%  \term{Term}
+%   Term Definition here
+%  \term{Term}
+%   Term Definition here
+%  \term{Term}
+%   Term Definition here
+%  \end{glossary}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Acronyms
+%% NOTE that acronyms in the final published version will be spelled out when used in figure captions.
+%   \begin{acronyms}
+%   \acro{Acronym}
+%   Definition here
+%   \acro{EMOS}
+%   Ensemble model output statistics
+%   \acro{ECMWF}
+%   Centre for Medium-Range Weather Forecasts
+%   \end{acronyms}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Notation
+%   \begin{notation}
+%   \notation{$a+b$} Notation Definition here
+%   \notation{$e=mc^2$}
+%   Equation in German-born physicist Albert Einstein's theory of special
+%  relativity that showed that the increased relativistic mass ($m$) of a
+%  body comes from the energy of motion of the body—that is, its kinetic
+%  energy ($E$)—divided by the speed of light squared ($c^2$).
+%   \end{notation}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% DATA SECTION and ACKNOWLEDGMENTS
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section*{Open Research}
+%This section MUST contain a statement that describes where the data supporting the conclusions can be obtained. Data cannot be listed as ''Available from authors'' or stored solely in supporting information. Citations to archived data should be included in your reference list. Wiley will publish it as a separate section on the paper’s page. Examples and complete information are here:
+%https://www.agu.org/Publish with AGU/Publish/Author Resources/Data for Authors
+Raw seismic data from FLAME is freely available for download at the Marine Geoscience Data System (MGDS) portal under cruise numbers MGL2309 (\url{https://doi.org/10.7284/910217}) for the MCS and cruise MGL2310 (\url{https://doi.org/10.7284/910218}) for the wide-angle OBS data. The ENAM seismic data from cruise MGL1408 (\url{https://doi.org/10.7284/904085}) are available at MGDS also. Bathymetry is from the Global Multi-Resolution Topography synthesis \cite{Ryan2009-eh}, and magnetic anomalies are from EMAG2v3 \cite{Meyer2017-add}. Magnetic-anomaly and fracture-zone outlines are from \citeA{Greene2017-yr}, and onshore basement domains are from \citeA{Lund2015-ie}.
+
+% Not applicable to this paper; kept as a comment.
+%\section*{As Applicable – Inclusion in Global Research Statement}
+%The Authorship: Inclusion in Global Research policy aims to promote greater equity and transparency in research collaborations. AGU Publications encourage research collaborations between regions, countries, and communities and expect authors to include their local collaborators as co-authors when they meet the AGU Publications authorship criteria (described here: https://www.agu.org/publications/authors/policies\#authorship). Those who do not meet the criteria should be included in the Acknowledgement section. We encourage researchers to consider recommendations from The TRUST CODE - A Global Code of Conduct for Equitable Research Partnerships (https://www.globalcodeofconduct.org/) when conducting and reporting their research, as applicable, and encourage authors to include a disclosure statement pertaining to the ethical and scientific considerations of their research collaborations in an “Inclusion in Global Research Statement’ as a standalone section in the manuscript following the Conclusions section. This can include disclosure of permits, authorizations, permissions and/or any formal agreements with local communities or other authorities, additional acknowledgements of local help received, and/or description of end-users of the research. You can learn more about the policy in this editorial. Example statements can be found in the following published papers: 
+%Holt et al. (https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2022JG007188), 
+%Sánchez-Gutiérrez et al. (https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/2023JG007554), 
+%Tully et al. (https://agupubs.onlinelibrary.wiley.com/doi/epdf/10.1029/2022JG007128) 
+%Please note that these statements are titled as “Global Research Collaboration Statements” from a previous pilot requirement in JGR Biogeosciences. The pilot has ended and statements should now be titled “Inclusion in Global Research Statement”.
+
+\section*{Conflict of Interest declaration}
+%Please include a comprehensive conflict of interest statement that reflect all conflicts of interest for all involved authors. If there are no conflicts of interest please state, “The authors declare there are no conflicts of interest for this manuscript.”
+The authors declare no real or perceived financial conflicts of interest and no other affiliations that may be perceived as having a conflict of interest with respect to the results of this paper.
+
+
+
+\acknowledgments
+%Enter acknowledgments here. This section is to acknowledge funding, thank colleagues, enter any secondary affiliations, and so on.
+We thank the captain, crew, technical staff, watchstanders, and protected species observers of the \emph{R/V Marcus Langseth} for their work during cruises MGL2309 and MGL2310. We thank the United States OBS Instrument Center (OBSIC) for providing the ocean-bottom seismometers, and the scientists and students who sailed on both cruises. This work was funded by the U.S. National Science Foundation Marine Geology and Geophysics Program through awards OCE-2112597 to Van Avendonk and Bangs and OCE-2112598 to B\'{e}cel.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% REFERENCES and BIBLIOGRAPHY
+%
+% \bibliography{<name of your .bib file>} don't specify the file extension
+% don't specify bibliographystyle
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\bibliography{ enter your bibtex bibliography filename here }
+\bibliography{allReferences}
+
+
+
+%Reference citation instructions and examples:
+%
+% Please use ONLY \cite and \citeA for reference citations.
+% \cite for parenthetical references
+% ...as shown in recent studies (Simpson et al., 2019)
+% \citeA for in-text citations
+% ...Simpson et al. (2019) have shown...
+%
+%
+%...as shown by \citeA{jskilby}.
+%...as shown by \citeA{lewin76}, \citeA{carson86}, \citeA{bartoldy02}, and \citeA{rinaldi03}.
+%...has been shown \cite{jskilbye}.
+%...has been shown \cite{lewin76,carson86,bartoldy02,rinaldi03}.
+%... \cite <i.e.>[]{lewin76,carson86,bartoldy02,rinaldi03}.
+%...has been shown by \cite <e.g.,>[and others]{lewin76}.
+%
+% apacite uses < > for prenotes and [ ] for postnotes
+% DO NOT use other cite commands (e.g., \citet, \citep, \citeyear, \nocite, \citealp, etc.).
+%
+
+
+
+\end{document}
+
+
+
+More Information and Advice:
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%  SECTION HEADS
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Capitalize the first letter of each word (except for
+% prepositions, conjunctions, and articles that are
+% three or fewer letters).
+
+% AGU follows standard outline style; therefore, there cannot be a section 1 without
+% a section 2, or a section 2.3.1 without a section 2.3.2.
+% Please make sure your section numbers are balanced.
+% ---------------
+% Level 1 head
+%
+% Use the \section{} command to identify level 1 heads;
+% type the appropriate head wording between the curly
+% brackets, as shown below.
+%
+%An example:
+%\section{Level 1 Head: Introduction}
+%
+% ---------------
+% Level 2 head
+%
+% Use the \subsection{} command to identify level 2 heads.
+%An example:
+%\subsection{Level 2 Head}
+%
+% ---------------
+% Level 3 head
+%
+% Use the \subsubsection{} command to identify level 3 heads
+%An example:
+%\subsubsection{Level 3 Head}
+%
+%---------------
+% Level 4 head
+%
+% Use the \subsubsubsection{} command to identify level 3 heads
+% An example:
+%\subsubsubsection{Level 4 Head} An example.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%  IN-TEXT LISTS
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Do not use bulleted lists; enumerated lists are okay.
+% \begin{enumerate}
+% \item
+% \item
+% \item
+% \end{enumerate}
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%  EQUATIONS
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Single-line equations are centered.
+% Equation arrays will appear left-aligned.
+
+Math coded inside display math mode \[ ...\]
+ will not be numbered, e.g.,:
+ \[ x^2=y^2 + z^2\]
+
+ Math coded inside \begin{equation} and \end{equation} will
+ be automatically numbered, e.g.,:
+ \begin{equation}
+ x^2=y^2 + z^2
+ \end{equation}
+
+
+% To create multiline equations, use the
+% \begin{eqnarray} and \end{eqnarray} environment
+% as demonstrated below.
+\begin{eqnarray}
+  x_{1} & = & (x - x_{0}) \cos \Theta \nonumber \\
+        && + (y - y_{0}) \sin \Theta  \nonumber \\
+  y_{1} & = & -(x - x_{0}) \sin \Theta \nonumber \\
+        && + (y - y_{0}) \cos \Theta.
+\end{eqnarray}
+
+%If you don't want an equation number, use the star form:
+%\begin{eqnarray*}...\end{eqnarray*}
+
+% Break each line at a sign of operation
+% (+, -, etc.) if possible, with the sign of operation
+% on the new line.
+
+% Indent second and subsequent lines to align with
+% the first character following the equal sign on the
+% first line.
+
+% Use an \hspace{} command to insert horizontal space
+% into your equation if necessary. Place an appropriate
+% unit of measure between the curly braces, e.g.
+% \hspace{1in}; you may have to experiment to achieve
+% the correct amount of space.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%  EQUATION NUMBERING: COUNTER
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% You may change equation numbering by resetting
+% the equation counter or by explicitly numbering
+% an equation.
+
+% To explicitly number an equation, type \eqnum{}
+% (with the desired number between the brackets)
+% after the \begin{equation} or \begin{eqnarray}
+% command.  The \eqnum{} command will affect only
+% the equation it appears with; LaTeX will number
+% any equations appearing later in the manuscript
+% according to the equation counter.
+%
+
+% If you have a multiline equation that needs only
+% one equation number, use a \nonumber command in
+% front of the double backslashes (\\) as shown in
+% the multiline equation above.
+
+% If you are using line numbers, remember to surround
+% equations with \begin{linenomath*}...\end{linenomath*}
+
+%  To add line numbers to lines in equations:
+%  \begin{linenomath*}
+%  \begin{equation}
+%  \end{equation}
+%  \end{linenomath*}
